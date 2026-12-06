@@ -672,19 +672,19 @@ body.dark-mode .opp-gender-non-clickable {
             justify-content: flex-start; 
             margin: 0;
         }
-        .synonym-block, .opposite-block, .rhyme-block, .related-block, .couplet-block, .proverb-block, .idiom-block { 
-            border: 1px solid #ccc; 
-            border-radius: 10px; 
-            margin: 0 20px 10px; 
-            padding: 10px 10px 10px 15px; 
-            background: #ffffff;
-            display: none; 
-            transition: background-color 0.3s, border-color 0.3s;
-        }
-        body.dark-mode .synonym-block, body.dark-mode .opposite-block, body.dark-mode .rhyme-block, body.dark-mode .related-block, body.dark-mode .couplet-block,  body.dark-mode .proverb-block, body.dark-mode .idiom-block {
-            background: #333;
-            border-color: #555;
-        }
+        .synonym-block, .opposite-block, .rhyme-block, .related-block, .proverb-block, .idiom-block { 
+    border: 1px solid #ccc; 
+    border-radius: 10px; 
+    margin: 0 20px 10px; 
+    padding: 10px 10px 10px 15px; 
+    background: #ffffff;
+    display: none; 
+    transition: background-color 0.3s, border-color 0.3s;
+}
+body.dark-mode .synonym-block, body.dark-mode .opposite-block, body.dark-mode .rhyme-block, body.dark-mode .related-block, body.dark-mode .proverb-block, body.dark-mode .idiom-block {
+    background: #333;
+    border-color: #555;
+}
         .settings-menu {
             position: absolute;
             top: 45px;
@@ -1076,36 +1076,40 @@ body.dark-mode .opp-gender-non-clickable {
             color: #bbb;
         }
         #couplets {
-            display: block;
-            overflow-x: auto;
-            white-space: nowrap;
-            padding: 0 20px;
-            margin: 0;
-            font-size: 14px;
-            color: #333;
-            scrollbar-width: thin;
-        }
-        body.dark-mode #couplets {
-            color: #e0e0e0;
-        }
-        .couplet-item {
-            display: inline-block;
-            width: auto;
-            max-width: 600px;
-            margin-right: 12px;
-            margin-bottom: 12px;
-            vertical-align: top;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            background: #f4f6f9;
-            white-space: normal;
-            box-sizing: border-box;
-        }
-        body.dark-mode .couplet-item {
-            border-color: #666;
-            background: #444;
-        }
+    display: none;
+    overflow-x: auto;
+    gap: 12px;
+    margin: 0 20px 10px;
+    padding: 0;
+    font-size: 14px;
+    color: #333;
+    scrollbar-width: thin;
+    box-sizing: border-box;
+}
+body.dark-mode #couplets {
+    color: #e0e0e0;
+}
+.couplet-item {
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 10px 10px 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #e2e8f0;
+    white-space: normal;
+    box-sizing: border-box;
+    overflow-x: auto;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.couplet-item:not(:only-child) {
+    flex: 0 0 calc(100% - 32px);
+    width: calc(100% - 32px);
+}
+body.dark-mode .couplet-item {
+    border-color: #555;
+    background: #333;
+    color: #e0e0e0;
+}
         .couplet-text {
             white-space: pre-wrap;
             font-style: normal;
@@ -1796,10 +1800,8 @@ body.dark-mode .word-divider {
             <div id="rhymePatterns"></div>
             <div id="rhymes"></div>
         </div>
-        <p id="coupletLabel"></p>
-        <div class="couplet-block" id="coupletBlock">
-            <div id="couplets"></div>
-        </div>
+       <p id="coupletLabel"></p>
+<div id="couplets"></div>
         <p id="idiomLabel"></p>
         <div class="idiom-block" id="idiomBlock">
             <div id="idioms"></div>
@@ -3433,7 +3435,7 @@ actionButtons.style.display = "flex";
                         const clickableCouplet = makeMewatiWordsClickable(couplet);
                         coupletText += `<div class="couplet-item"><div class="${coupletClass}">${clickableCouplet}</div><div class="author-text">― ${escapeHTML(authorForThis)}</div></div>`;
                     });
-                    document.getElementById("coupletBlock").style.display = "block";
+                    document.getElementById("couplets").style.display = "flex";
                 }
             }
             let idiomLabelText = "";
@@ -3737,7 +3739,8 @@ if (langBtn) langBtn.style.display = "inline-flex";
 
             document.querySelectorAll("#wordType, #subjectLine, #result, #englishMeaning, #plural, #exampleLabel, #example, #imageLabel, #imageContainer, #synonymLabel, #synonyms, #oppositeLabel, #opposite, #rhymeLabel, #rhymePatterns, #rhymes, #relatedLabel, #related, #coupletLabel, #couplets, #idiomLabel, #idioms, #proverbLabel, #proverbs")
             .forEach(el => el.innerHTML = "");
-            document.querySelectorAll(".synonym-block, .opposite-block, .rhyme-block, .related-block, .couplet-block, .image-block, .idiom-block, .proverb-block").forEach(block => block.style.display = "none");
+            document.querySelectorAll(".synonym-block, .opposite-block, .rhyme-block, .related-block, #couplets, .image-block, .idiom-block, .proverb-block").forEach(block => block.style.display = "none");
+
             document.getElementById("adminFeedbackBlock").style.display = "none";
             document.getElementById("adminWordsBlock").style.display = "none";
             if (!document.getElementById("wordInput").value.trim() && !activeLetter) {
