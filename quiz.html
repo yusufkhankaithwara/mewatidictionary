@@ -8,12 +8,15 @@
 <meta name="keywords" content="Mewati Quiz, मेवाती क्विज़, मेवाती क्विज, Mewati Language Quiz, Mewati to Hindi Quiz, मेवाती शब्दकोश, Mewati Dictionary, मेवाती मुहावरे, मेवाती कहावतें, यूसुफ खान कैथवाड़ा">
 <meta name="author" content="यूसुफ खान कैथवाड़ा">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://www.mewatidictionary.in/">
+
+<!-- नोट: यदि आप इस क्विज़ को किसी अन्य URL (जैसे /mewati-quiz) पर लगाते हैं, तो नीचे दिए गए href और og:url में वही पूरा पता लिखें -->
+<link rel="canonical" href="https://www.mewatidictionary.in/quiz.html">
 
 <!-- Open Graph / WhatsApp / Facebook Preview -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hi_IN">
 <meta property="og:site_name" content="MewatiDictionary - मेवाती शब्दकोश">
+<meta property="og:url" content="https://www.mewatidictionary.in/quiz.html">
 <meta property="og:title" content="मेवाती क्विज़ (Mewati Quiz) — अपनी मेवाती भाषा का ज्ञान परखें">
 <meta property="og:description" content="मेवाती शब्दों का हिंदी अर्थ बताएं और चित्र देखकर उनका मेवाती नाम पहचानें। ऑनलाइन मेवाती क्विज़ खेलें।">
 <meta property="og:image" content="https://lh3.googleusercontent.com/d/16mLIcWGIF9xeAYhMUfwy_rPe-pTzEK37">
@@ -33,6 +36,7 @@
       "@type": "WebApplication",
       "name": "मेवाती क्विज़ (Mewati Quiz)",
       "alternateName": ["मेवाती क्विज", "Mewati Language Quiz", "MewatiDictionary Quiz"],
+      "url": "https://www.mewatidictionary.in/quiz.html",
       "description": "मेवाती भाषा के शब्दों, मुहावरों, कहावतों और चित्रों को पहचानने के लिए इंटरैक्टिव ऑनलाइन क्विज़।",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
@@ -248,7 +252,7 @@
         color: #fde047;
     }
 
-    /* Mode Switcher Bar (शब्द / चित्र) */
+    /* Mode Switcher Bar */
     .mode-bar-wrap {
         width: 100%;
         max-width: 540px;
@@ -1284,6 +1288,7 @@
 
 <script>
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxCqyUdiGbBYFF7vj3YJ6gpe3mgdJK4ovyNl_nAhQrhex2T6wKUKUr9-yr9kpel7Lnlmg/exec";
+const DEFAULT_QUIZ_URL = "https://www.mewatidictionary.in/quiz.html";
 const TOTAL_QUESTIONS = 10;
 const HINDI_LETTERS = ["क", "ख", "ग", "घ"];
 
@@ -1317,6 +1322,11 @@ function hasCommonTopic(topicsA, topicsB) {
     return false;
 }
 
+function isRestrictedTag(text) {
+    if (!text) return false;
+    return text.includes("अश्लील") || text.includes("अस्लील");
+}
+
 function extractDriveId(url) {
     if (!url) return "";
     let m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -1340,6 +1350,19 @@ function parseImageSources(raw) {
         };
     }
     return { primary: firstUrl, fallback: "" };
+}
+
+function preloadNextImage() {
+    const nextQ = questions[currentIndex + 1];
+    if (!nextQ || nextQ.type !== "image" || !nextQ.imgPrimary) return;
+    const preImg = new Image();
+    preImg.onerror = () => {
+        if (nextQ.imgFallback) {
+            const preFallback = new Image();
+            preFallback.src = nextQ.imgFallback;
+        }
+    };
+    preImg.src = nextQ.imgPrimary;
 }
 
 function retryLoad() {
@@ -1377,7 +1400,7 @@ async function loadData() {
             const hindiWord = (row[0] || "").trim();
             const meaningRaw = (row[1] || "").trim();
             const subjectRaw = (row[23] || "").trim(); // कॉलम X: विषय (Topic)
-            if (!hindiWord || !meaningRaw || subjectRaw.includes("अश्लील")) continue;
+            if (!hindiWord || !meaningRaw || isRestrictedTag(subjectRaw)) continue;
 
             const topics = subjectRaw
                 ? subjectRaw.split(",").map(t => t.trim()).filter(Boolean)
@@ -1674,6 +1697,7 @@ function renderQuestion() {
         imageBox.classList.remove("hidden");
         subEl.textContent = "इस चित्र को मेवाती में क्या कहते हैं?";
         loadQuestionImage(q);
+        preloadNextImage();
     } else {
         imageBox.classList.add("hidden");
         wordEl.classList.remove("hidden");
@@ -1907,6 +1931,16 @@ function launchConfetti() {
     draw();
 }
 
+function getSafeShareUrl() {
+    try {
+        const href = window.location.href || "";
+        if (href.startsWith("http") && !href.includes("googleusercontent.com") && !href.includes("script.google.com")) {
+            return href;
+        }
+    } catch (e) {}
+    return DEFAULT_QUIZ_URL;
+}
+
 function copyTextSafe(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
         return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
@@ -1928,10 +1962,11 @@ function fallbackCopy(text) {
 
 document.getElementById("shareBtn").addEventListener("click", async () => {
     const modeLabel = currentMode === "image" ? "चित्र क्विज़" : "शब्द क्विज़";
-    const text = `मैंने "मेवाती क्विज़ (${modeLabel})" में ${questions.length} में से ${score} अंक प्राप्त किए! क्या आप मेवाती भाषा के इन शब्दों और चित्रों को पहचान सकते हैं? https://www.mewatidictionary.in/`;
+    const shareUrl = getSafeShareUrl();
+    const text = `मैंने "मेवाती क्विज़ (${modeLabel})" में ${questions.length} में से ${score} अंक प्राप्त किए! क्या आप मेवाती भाषा के इन शब्दों और चित्रों को पहचान सकते हैं? ${shareUrl}`;
     if (navigator.share) {
         try {
-            await navigator.share({ title: "मेवाती क्विज़ (Mewati Quiz)", text });
+            await navigator.share({ title: "मेवाती क्विज़ (Mewati Quiz)", text, url: shareUrl });
             return;
         } catch (e) {}
     }
