@@ -3,274 +3,834 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>मेवाती क्विज़</title>
+<title>मेवाती क्विज़ — भाषा और संस्कृति</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet">
 <style>
     :root {
-        --accent: #007bff;
-        --accent-dark: #0056b3;
-        --bg: #E8E4DC;
+        --primary: #1e3a8a;
+        --primary-light: #2563eb;
+        --primary-soft: #eff6ff;
+        --accent: #d97706;
+        --accent-soft: #fef3c7;
+        --bg: #f6f2e9;
+        --bg-pattern: #ebe4d5;
         --card-bg: #ffffff;
-        --border: #ddd;
-        --text: #1a1a1a;
-        --muted: #777;
-        --green: #2e9e4f;
-        --green-bg: #e5f7ea;
-        --red: #d9453d;
-        --red-bg: #fce9e8;
+        --border: #e5dec9;
+        --text: #1e293b;
+        --muted: #64748b;
+        --green: #16a34a;
+        --green-bg: #dcfce7;
+        --green-border: #86efac;
+        --red: #dc2626;
+        --red-bg: #fee2e2;
+        --red-border: #fca5a5;
+        --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
+        --shadow-md: 0 10px 25px -5px rgba(30, 41, 59, 0.08), 0 4px 10px -2px rgba(30, 41, 59, 0.04);
+        --shadow-lg: 0 20px 35px -10px rgba(30, 58, 138, 0.14);
     }
-    * { box-sizing: border-box; }
+
+    * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
     body {
         margin: 0;
         min-height: 100vh;
-        background: var(--bg);
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--bg-pattern) 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
         font-family: 'Noto Sans Devanagari', sans-serif;
         color: var(--text);
         display: flex;
         flex-direction: column;
         align-items: center;
+        line-height: 1.5;
+        overflow-x: hidden;
     }
+
+    /* Header */
     .topbar {
         width: 100%;
-        background: #fff;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(229, 222, 201, 0.8);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+
+    .topbar-inner {
+        max-width: 540px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 14px 20px;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-        position: sticky;
-        top: 0;
-        z-index: 10;
+        padding: 12px 18px;
+        gap: 10px;
     }
-    .topbar h1 {
-        font-size: 18px;
-        margin: 0;
-        font-weight: 800;
-        color: var(--accent);
-    }
+
     .brand {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 11px;
     }
-    .brand img {
-        height: 32px;
-        width: 32px;
-        border-radius: 8px;
-        object-fit: cover;
-    }
-    .score-pill {
-        background: var(--accent);
-        color: #fff;
-        font-weight: 700;
-        font-size: 14px;
-        padding: 6px 16px;
-        border-radius: 20px;
-        min-width: 74px;
-        text-align: center;
-    }
-    .progress-wrap {
-        width: 100%;
-        max-width: 480px;
-        padding: 14px 20px 0;
-    }
-    .progress-track {
-        height: 6px;
-        border-radius: 3px;
-        background: #d9d4c8;
+
+    .brand-logo-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        padding: 2px;
+        box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         overflow: hidden;
     }
-    .progress-fill {
-        height: 100%;
-        background: var(--accent);
-        border-radius: 3px;
-        transition: width 0.35s ease;
-        width: 0%;
-    }
-    .progress-label {
-        font-size: 12px;
-        color: var(--muted);
-        margin: 6px 2px 0;
-    }
-    .content {
+
+    .brand img {
         width: 100%;
-        max-width: 480px;
-        padding: 20px;
+        height: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #fff;
+    }
+
+    .brand-text h1 {
+        font-size: 18px;
+        margin: 0;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1.2;
+    }
+
+    .brand-text span {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    .stats-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .streak-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        background: var(--accent-soft);
+        color: #b45309;
+        border: 1px solid #fde68a;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .streak-pill.bump {
+        transform: scale(1.18);
+    }
+
+    .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: #fff;
+        font-weight: 700;
+        font-size: 13.5px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .score-pill.bump {
+        transform: scale(1.15);
+    }
+
+    .score-pill .material-symbols-outlined {
+        font-size: 16px;
+        color: #fde047;
+    }
+
+    /* Main Container */
+    .container {
+        width: 100%;
+        max-width: 540px;
+        padding: 18px 18px 36px;
         display: flex;
         flex-direction: column;
         gap: 16px;
     }
-    .question-card {
-        background: var(--card-bg);
+
+    /* Progress Section */
+    .progress-wrap {
+        background: rgba(255, 255, 255, 0.75);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 24px 20px;
-        text-align: center;
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: var(--shadow-sm);
     }
-    .question-eyebrow {
-        font-size: 12px;
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12.5px;
+        font-weight: 700;
         color: var(--muted);
         margin-bottom: 8px;
     }
+
+    .progress-header .q-count {
+        color: var(--primary);
+    }
+
+    .progress-track {
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--primary-light), #38bdf8);
+        border-radius: 999px;
+        transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        width: 0%;
+    }
+
+    /* Question Card */
+    .question-card {
+        position: relative;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 28px 22px 26px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+    }
+
+    .question-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--accent), var(--primary-light), var(--primary));
+    }
+
+    .question-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--primary);
+        background: var(--primary-soft);
+        border: 1px solid #dbeafe;
+        padding: 4px 13px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+    }
+
+    .question-eyebrow.type-muhavara {
+        color: #9a3412;
+        background: #ffedd5;
+        border-color: #fed7aa;
+    }
+
+    .question-eyebrow.type-kahawat {
+        color: #5b21b6;
+        background: #ede9fe;
+        border-color: #ddd6fe;
+    }
+
     .question-word {
-        font-size: 28px;
+        font-size: clamp(26px, 6vw, 34px);
         font-weight: 800;
         color: var(--text);
-        margin-bottom: 6px;
+        line-height: 1.4;
+        margin: 4px 0 10px;
         word-break: break-word;
     }
+
     .question-sub {
         font-size: 14px;
+        font-weight: 500;
         color: var(--muted);
     }
+
+    /* Options */
     .options {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 11px;
     }
+
     .option {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         background: var(--card-bg);
         border: 1.5px solid var(--border);
-        border-radius: 14px;
+        border-radius: 16px;
         padding: 14px 16px;
         cursor: pointer;
         font-size: 16px;
-        transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
-        -webkit-tap-highlight-color: transparent;
+        font-weight: 600;
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+        transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        user-select: none;
     }
-    .option:active { transform: scale(0.98); }
-    .option .circle {
+
+    @media (hover: hover) {
+        .option:not(.disabled):hover {
+            border-color: var(--primary-light);
+            background: #f8faff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+        }
+        .option:not(.disabled):hover .opt-badge {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+    }
+
+    .option:not(.disabled):active {
+        transform: scale(0.985);
+    }
+
+    .opt-badge {
         flex-shrink: 0;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        border: 2px solid #bbb;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        border: 1.5px solid #cbd5e1;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 800;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: border-color 0.2s, background-color 0.2s;
+        transition: all 0.2s ease;
     }
-    .option .circle .material-symbols-outlined {
-        font-size: 16px;
-        color: #fff;
-        display: none;
+
+    .opt-badge .material-symbols-outlined {
+        font-size: 19px;
     }
+
+    .opt-text {
+        flex: 1;
+        line-height: 1.45;
+    }
+
     .option.correct {
         background: var(--green-bg);
         border-color: var(--green);
+        color: #14532d;
+        animation: popSuccess 0.35s ease;
     }
-    .option.correct .circle {
+
+    .option.correct .opt-badge {
         background: var(--green);
         border-color: var(--green);
+        color: #fff;
     }
-    .option.correct .circle .material-symbols-outlined { display: block; }
+
     .option.wrong {
         background: var(--red-bg);
         border-color: var(--red);
+        color: #7f1d1d;
+        animation: shakeWrong 0.38s ease;
     }
-    .option.wrong .circle {
+
+    .option.wrong .opt-badge {
         background: var(--red);
         border-color: var(--red);
-    }
-    .option.wrong .circle .material-symbols-outlined { display: block; }
-    .option.disabled { cursor: default; }
-    .option.dim { opacity: 0.55; }
-    .next-btn, .primary-btn {
-        background: var(--accent);
         color: #fff;
+    }
+
+    .option.disabled {
+        cursor: default;
+    }
+
+    .option.dim {
+        opacity: 0.48;
+        box-shadow: none;
+    }
+
+    /* Buttons */
+    .next-btn, .primary-btn, .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         border: none;
-        border-radius: 12px;
-        padding: 14px;
+        border-radius: 15px;
+        padding: 15px 20px;
         font-size: 16px;
         font-weight: 700;
         cursor: pointer;
         font-family: inherit;
-        transition: background-color 0.2s;
+        transition: all 0.22s ease;
     }
-    .next-btn:hover, .primary-btn:hover { background: var(--accent-dark); }
+
+    .next-btn, .primary-btn {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: #fff;
+        box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.38);
+    }
+
+    .next-btn:hover:not(:disabled), .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.48);
+    }
+
+    .next-btn:active:not(:disabled), .primary-btn:active {
+        transform: scale(0.98);
+    }
+
     .next-btn:disabled {
-        background: #cbd3da;
+        background: #cbd5e1;
+        color: #64748b;
+        box-shadow: none;
         cursor: not-allowed;
+        transform: none;
     }
+
+    .secondary-btn {
+        background: #fff;
+        color: var(--primary);
+        border: 1.5px solid #cbd5e1;
+    }
+
+    .secondary-btn:hover {
+        background: var(--primary-soft);
+        border-color: var(--primary-light);
+    }
+
+    /* Animations */
+    .card-animate {
+        animation: slideUpFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUpFade {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes popSuccess {
+        0% { transform: scale(1); }
+        45% { transform: scale(1.025); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes shakeWrong {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        50% { transform: translateX(6px); }
+        75% { transform: translateX(-4px); }
+    }
+
+    /* Skeleton Loader */
+    .skeleton-box {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 28px 22px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .shimmer {
+        background: linear-gradient(90deg, #ede9df 25%, #f7f4ec 50%, #ede9df 75%);
+        background-size: 200% 100%;
+        animation: shimmerMove 1.4s infinite linear;
+        border-radius: 10px;
+    }
+
+    @keyframes shimmerMove {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    /* Error Card */
+    .error-card {
+        background: #fff;
+        border: 1px solid var(--red-border);
+        border-radius: 20px;
+        padding: 32px 22px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+    }
+
+    .error-card .material-symbols-outlined {
+        font-size: 46px;
+        color: var(--red);
+        margin-bottom: 8px;
+    }
+
+    /* Result Screen */
     .result-card {
         background: var(--card-bg);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 36px 24px;
+        border-radius: 24px;
+        padding: 32px 22px 26px;
         text-align: center;
+        box-shadow: var(--shadow-lg);
+        animation: slideUpFade 0.45s ease;
     }
+
+    .result-badge {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: #92400e;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+    }
+
+    .score-ring-wrap {
+        position: relative;
+        width: 148px;
+        height: 148px;
+        margin: 0 auto 16px;
+    }
+
+    .score-ring-wrap svg {
+        transform: rotate(-90deg);
+        width: 148px;
+        height: 148px;
+    }
+
+    .ring-bg {
+        fill: none;
+        stroke: #e2e8f0;
+        stroke-width: 11;
+    }
+
+    .ring-progress {
+        fill: none;
+        stroke: url(#ringGrad);
+        stroke-width: 11;
+        stroke-linecap: round;
+        stroke-dasharray: 389.55;
+        stroke-dashoffset: 389.55;
+        transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .score-ring-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
     .result-score {
-        font-size: 44px;
+        font-size: 32px;
         font-weight: 800;
-        color: var(--accent);
-        margin: 6px 0;
+        color: var(--primary);
+        line-height: 1.1;
     }
-    .result-msg {
-        font-size: 15px;
+
+    .result-total-label {
+        font-size: 12px;
         color: var(--muted);
+        font-weight: 600;
+    }
+
+    .result-msg {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 8px 0 22px;
+        padding: 0 8px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
         margin-bottom: 22px;
     }
-    #loading, #errorBox {
-        margin-top: 80px;
-        text-align: center;
-        color: var(--muted);
-        font-size: 15px;
+
+    .stat-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 12px 8px;
     }
-    #errorBox { color: var(--red); display: none; }
+
+    .stat-val {
+        font-size: 19px;
+        font-weight: 800;
+        color: var(--text);
+    }
+
+    .stat-val.green { color: var(--green); }
+    .stat-val.red { color: var(--red); }
+    .stat-val.amber { color: var(--accent); }
+
+    .stat-lbl {
+        font-size: 11.5px;
+        color: var(--muted);
+        font-weight: 600;
+        margin-top: 2px;
+    }
+
+    .result-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Word Review List */
+    .review-section {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px dashed var(--border);
+        text-align: left;
+    }
+
+    .review-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--primary);
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .review-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 250px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .review-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 13.5px;
+    }
+
+    .review-item.ok { border-left: 4px solid var(--green); }
+    .review-item.bad { border-left: 4px solid var(--red); }
+
+    .review-words strong {
+        color: var(--text);
+        font-weight: 700;
+    }
+
+    .review-words span {
+        color: var(--muted);
+        display: block;
+        font-size: 12.5px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 99;
+    }
+
     .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-    <div class="brand">
-        <img src="https://lh3.googleusercontent.com/d/16mLIcWGIF9xeAYhMUfwy_rPe-pTzEK37" alt="Logo">
-        <h1>मेवाती क्विज़</h1>
+<canvas id="confettiCanvas"></canvas>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            <div class="brand-logo-wrap">
+                <img src="https://lh3.googleusercontent.com/d/16mLIcWGIF9xeAYhMUfwy_rPe-pTzEK37"
+                     alt="मेवाती क्विज़"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:#fff;font-weight:800;font-size:18px;\'>मे</span>';">
+            </div>
+            <div class="brand-text">
+                <h1>मेवाती क्विज़</h1>
+                <span>शब्द • मुहावरे • कहावतें</span>
+            </div>
+        </div>
+        <div class="stats-group">
+            <div class="streak-pill hidden" id="streakPill" title="लगातार सही जवाब">
+                🔥 <span id="streakCount">0</span>
+            </div>
+            <div class="score-pill" id="scorePill">
+                <span class="material-symbols-outlined">emoji_events</span>
+                <span id="scoreText">0</span>
+            </div>
+        </div>
     </div>
-    <div class="score-pill" id="scorePill">स्कोर: 0</div>
-</div>
+</header>
 
-<div id="loading">क्विज़ लोड हो रही है...</div>
-<div id="errorBox">त्रुटि: डेटा लोड करने में असमर्थ। कृपया पेज रीलोड करें।</div>
+<!-- Loading Skeleton -->
+<main class="container" id="loading">
+    <div class="skeleton-box">
+        <div class="shimmer" style="width: 110px; height: 24px; margin: 0 auto 16px;"></div>
+        <div class="shimmer" style="width: 65%; height: 36px; margin: 0 auto 12px;"></div>
+        <div class="shimmer" style="width: 40%; height: 18px; margin: 0 auto;"></div>
+    </div>
+    <div class="shimmer" style="height: 58px; border-radius: 16px;"></div>
+    <div class="shimmer" style="height: 58px; border-radius: 16px;"></div>
+    <div class="shimmer" style="height: 58px; border-radius: 16px;"></div>
+    <div class="shimmer" style="height: 58px; border-radius: 16px;"></div>
+    <div style="text-align:center; font-size:13.5px; color:var(--muted); font-weight:600;">
+        मेवाती शब्दकोश लोड हो रहा है...
+    </div>
+</main>
 
-<div class="progress-wrap hidden" id="progressWrap">
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-label" id="progressLabel">सवाल 1 / 10</div>
-</div>
+<!-- Error Box -->
+<main class="container hidden" id="errorBox">
+    <div class="error-card">
+        <span class="material-symbols-outlined">wifi_off</span>
+        <h3 style="margin:0 0 6px; font-size:18px;">डेटा लोड नहीं हो सका</h3>
+        <p style="margin:0 0 18px; font-size:14px; color:var(--muted);">
+            इंटरनेट कनेक्शन जाँचें या पुनः प्रयास करें।
+        </p>
+        <button class="primary-btn" onclick="retryLoad()" style="width:100%;">
+            <span class="material-symbols-outlined">refresh</span> फिर से कोशिश करें
+        </button>
+    </div>
+</main>
 
-<div class="content hidden" id="quizContent">
-    <div class="question-card">
-        <div class="question-eyebrow" id="questionEyebrow">मेवाती शब्द</div>
+<!-- Quiz Area -->
+<main class="container hidden" id="quizArea">
+    <div class="progress-wrap">
+        <div class="progress-header">
+            <span class="q-count" id="progressLabel">सवाल 1 / 10</span>
+            <span id="progressPercent">0% पूर्ण</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="question-card card-animate" id="questionCard">
+        <div class="question-eyebrow" id="questionEyebrow">✨ मेवाती शब्द</div>
         <div class="question-word" id="questionWord">―</div>
-        <div class="question-sub">का हिंदी अर्थ है―</div>
+        <div class="question-sub">का सही हिंदी अर्थ चुनें</div>
     </div>
-    <div class="options" id="optionsBox"></div>
-    <button class="next-btn" id="nextBtn" disabled>अगला सवाल</button>
-</div>
 
-<div class="content hidden" id="resultContent">
+    <div class="options" id="optionsBox"></div>
+
+    <button class="next-btn" id="nextBtn" disabled>
+        <span id="nextBtnText">अगला सवाल</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+</main>
+
+<!-- Result Area -->
+<main class="container hidden" id="resultContent">
     <div class="result-card">
-        <div style="font-size:15px;color:var(--muted);">आपका स्कोर</div>
-        <div class="result-score" id="finalScore">0 / 10</div>
+        <div class="result-badge" id="resultBadge">क्विज़ पूर्ण!</div>
+
+        <div class="score-ring-wrap">
+            <svg viewBox="0 0 148 148">
+                <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1e3a8a" />
+                        <stop offset="100%" stop-color="#3b82f6" />
+                    </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="74" cy="74" r="62"></circle>
+                <circle class="ring-progress" id="ringProgress" cx="74" cy="74" r="62"></circle>
+            </svg>
+            <div class="score-ring-text">
+                <div class="result-score" id="finalScore">0/10</div>
+                <div class="result-total-label">आपका स्कोर</div>
+            </div>
+        </div>
+
         <div class="result-msg" id="finalMsg"></div>
-        <button class="primary-btn" id="restartBtn" style="width:100%;">फिर से खेलें</button>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-val green" id="statCorrect">0</div>
+                <div class="stat-lbl">सही जवाब</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val red" id="statWrong">0</div>
+                <div class="stat-lbl">गलत जवाब</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val amber" id="statStreak">0</div>
+                <div class="stat-lbl">बेस्ट स्ट्रीक</div>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <button class="primary-btn" id="restartBtn" style="width:100%;">
+                <span class="material-symbols-outlined">replay</span> नए शब्दों के साथ फिर खेलें
+            </button>
+            <button class="secondary-btn" id="shareBtn" style="width:100%;">
+                <span class="material-symbols-outlined">share</span> स्कोर साझा करें
+            </button>
+        </div>
+
+        <div class="review-section">
+            <h4 class="review-title">
+                <span class="material-symbols-outlined" style="font-size:18px;">menu_book</span>
+                इस राउंड के शब्द और अर्थ
+            </h4>
+            <div class="review-list" id="reviewList"></div>
+        </div>
     </div>
-</div>
+</main>
 
 <script>
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxCqyUdiGbBYFF7vj3YJ6gpe3mgdJK4ovyNl_nAhQrhex2T6wKUKUr9-yr9kpel7Lnlmg/exec";
 const TOTAL_QUESTIONS = 10;
+const HINDI_LETTERS = ["क", "ख", "ग", "घ"];
 
-let pool = [];        // [{mewati, hindi, label, key}]
-let questions = [];   // this quiz's 10 questions
+let pool = [];
+let questions = [];
+let roundHistory = [];
 let currentIndex = 0;
 let score = 0;
+let streak = 0;
+let bestStreak = 0;
 let answered = false;
-let usedKeys = new Set(); // पूरे सेशन में अब तक इस्तेमाल हो चुके शब्दों की ट्रैकिंग
+let usedKeys = new Set();
 
 function shuffle(arr) {
     const a = arr.slice();
@@ -281,6 +841,12 @@ function shuffle(arr) {
     return a;
 }
 
+function retryLoad() {
+    document.getElementById("errorBox").classList.add("hidden");
+    document.getElementById("loading").classList.remove("hidden");
+    loadData();
+}
+
 async function loadData() {
     try {
         const res = await fetch(SHEET_URL);
@@ -288,6 +854,8 @@ async function loadData() {
         const rows = await res.json();
 
         const seen = new Set();
+        pool = [];
+
         for (let i = 1; i < rows.length; i++) {
             const row = rows[i];
             const hindiWord = (row[0] || "").trim();
@@ -295,7 +863,7 @@ async function loadData() {
             const isFlagged = (row[23] || "").includes("अश्लील");
             if (!hindiWord || !meaningRaw || isFlagged) continue;
 
-            const genderRaw = (row[7] || "").trim(); // कॉलम H: मेवाती व्याकरण/प्रकार
+            const genderRaw = (row[7] || "").trim();
             const genderArr = genderRaw ? genderRaw.split(",").map(g => g.trim()) : [];
             const meanings = meaningRaw.split(",").map(m => m.trim());
 
@@ -320,15 +888,13 @@ async function loadData() {
         startQuiz();
     } catch (err) {
         document.getElementById("loading").classList.add("hidden");
-        document.getElementById("errorBox").style.display = "block";
+        document.getElementById("errorBox").classList.remove("hidden");
     }
 }
 
 function buildQuestions() {
-    // सेशन में अभी तक न पूछे गए शब्दों में से चुनो
     let available = pool.filter(p => !usedKeys.has(p.key));
 
-    // अगर बचे हुए शब्द 10 से कम हैं, तो ट्रैकिंग रीसेट करके पूरा पूल फिर से इस्तेमाल में लाओ
     if (available.length < Math.min(TOTAL_QUESTIONS, pool.length)) {
         usedKeys.clear();
         available = pool.slice();
@@ -358,44 +924,89 @@ function buildQuestions() {
 
 function startQuiz() {
     questions = buildQuestions();
+    roundHistory = [];
     currentIndex = 0;
     score = 0;
-    updateScorePill();
-    document.getElementById("progressWrap").classList.remove("hidden");
-    document.getElementById("quizContent").classList.remove("hidden");
+    streak = 0;
+    bestStreak = 0;
+    updateScoreUI(false);
+    document.getElementById("quizArea").classList.remove("hidden");
     document.getElementById("resultContent").classList.add("hidden");
     renderQuestion();
 }
 
-function updateScorePill() {
-    document.getElementById("scorePill").textContent = "स्कोर: " + score;
+function updateScoreUI(animate) {
+    document.getElementById("scoreText").textContent = score;
+    const scorePill = document.getElementById("scorePill");
+    const streakPill = document.getElementById("streakPill");
+
+    if (streak >= 2) {
+        streakPill.classList.remove("hidden");
+        document.getElementById("streakCount").textContent = streak;
+        if (animate) {
+            streakPill.classList.remove("bump");
+            void streakPill.offsetWidth;
+            streakPill.classList.add("bump");
+        }
+    } else {
+        streakPill.classList.add("hidden");
+    }
+
+    if (animate) {
+        scorePill.classList.remove("bump");
+        void scorePill.offsetWidth;
+        scorePill.classList.add("bump");
+    }
 }
 
 function renderQuestion() {
     answered = false;
     const q = questions[currentIndex];
+
+    const card = document.getElementById("questionCard");
+    card.classList.remove("card-animate");
+    void card.offsetWidth;
+    card.classList.add("card-animate");
+
     document.getElementById("questionWord").textContent = q.mewati;
-    document.getElementById("questionEyebrow").textContent = "मेवाती " + (q.label || "शब्द");
+
+    const eyebrow = document.getElementById("questionEyebrow");
+    eyebrow.className = "question-eyebrow";
+    if (q.label === "मुहावरा") {
+        eyebrow.classList.add("type-muhavara");
+        eyebrow.textContent = "💬 मेवाती मुहावरा";
+    } else if (q.label === "कहावत") {
+        eyebrow.classList.add("type-kahawat");
+        eyebrow.textContent = "📜 मेवाती कहावत";
+    } else {
+        eyebrow.textContent = "✨ मेवाती शब्द";
+    }
 
     const total = questions.length;
+    const pct = Math.round((currentIndex / total) * 100);
     document.getElementById("progressLabel").textContent = `सवाल ${currentIndex + 1} / ${total}`;
-    document.getElementById("progressFill").style.width = `${((currentIndex) / total) * 100}%`;
+    document.getElementById("progressPercent").textContent = `${pct}% पूर्ण`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
 
     const box = document.getElementById("optionsBox");
     box.innerHTML = "";
-    q.options.forEach(opt => {
+
+    q.options.forEach((opt, index) => {
         const el = document.createElement("div");
-        el.className = "option";
+        el.className = "option card-animate";
+        el.style.animationDelay = `${index * 0.04}s`;
+        el.dataset.value = opt;
         el.innerHTML = `
-            <span class="circle"><span class="material-symbols-outlined" id="icon-${opt}"></span></span>
-            <span>${opt}</span>
+            <span class="opt-badge">${HINDI_LETTERS[index] || index + 1}</span>
+            <span class="opt-text">${opt}</span>
         `;
         el.onclick = () => selectOption(el, opt, q.correct);
         box.appendChild(el);
     });
 
-    document.getElementById("nextBtn").disabled = true;
-    document.getElementById("nextBtn").textContent =
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = true;
+    document.getElementById("nextBtnText").textContent =
         currentIndex === questions.length - 1 ? "परिणाम देखें" : "अगला सवाल";
 }
 
@@ -403,30 +1014,42 @@ function selectOption(el, chosen, correct) {
     if (answered) return;
     answered = true;
 
+    const q = questions[currentIndex];
+    const isRight = chosen === correct;
+    roundHistory.push({
+        mewati: q.mewati,
+        correct: q.correct,
+        isRight
+    });
+
     const allOptions = document.querySelectorAll("#optionsBox .option");
     allOptions.forEach(o => o.classList.add("disabled"));
 
-    if (chosen === correct) {
+    if (isRight) {
         el.classList.add("correct");
-        el.querySelector(".material-symbols-outlined").textContent = "check";
+        el.querySelector(".opt-badge").innerHTML = `<span class="material-symbols-outlined">check</span>`;
         score++;
-    } else {
-        el.classList.add("wrong");
-        el.querySelector(".material-symbols-outlined").textContent = "close";
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
         allOptions.forEach(o => {
-            if (o.textContent.trim() === correct) {
-                o.classList.add("correct");
-                o.querySelector(".material-symbols-outlined").textContent = "check";
-            }
+            if (o !== el) o.classList.add("dim");
         });
+        updateScoreUI(true);
+    } else {
+        streak = 0;
+        el.classList.add("wrong");
+        el.querySelector(".opt-badge").innerHTML = `<span class="material-symbols-outlined">close</span>`;
         allOptions.forEach(o => {
-            if (!o.classList.contains("correct") && !o.classList.contains("wrong")) {
+            if (o.dataset.value === correct) {
+                o.classList.add("correct");
+                o.querySelector(".opt-badge").innerHTML = `<span class="material-symbols-outlined">check</span>`;
+            } else if (o !== el) {
                 o.classList.add("dim");
             }
         });
+        updateScoreUI(false);
     }
 
-    updateScorePill();
     document.getElementById("nextBtn").disabled = false;
 }
 
@@ -441,22 +1064,136 @@ function goNext() {
 }
 
 function showResult() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("quizContent").classList.add("hidden");
-    document.getElementById("progressWrap").classList.add("hidden");
+    document.getElementById("quizArea").classList.add("hidden");
     document.getElementById("resultContent").classList.remove("hidden");
 
     const total = questions.length;
-    document.getElementById("finalScore").textContent = `${score} / ${total}`;
-
-    let msg;
     const pct = score / total;
-    if (pct === 1) msg = "वाह! सभी जवाब सही — शानदार!";
-    else if (pct >= 0.7) msg = "बहुत बढ़िया! थोड़ी और अभ्यास से पूरे नंबर आएँगे।";
-    else if (pct >= 0.4) msg = "अच्छी कोशिश! फिर से खेलकर और शब्द सीखिए।";
-    else msg = "कोई बात नहीं, अभ्यास से मेवाती शब्द और याद हो जाएँगे।";
+    document.getElementById("finalScore").textContent = `${score}/${total}`;
+    document.getElementById("statCorrect").textContent = score;
+    document.getElementById("statWrong").textContent = total - score;
+    document.getElementById("statStreak").textContent = bestStreak;
+
+    // Animate SVG Ring
+    const circumference = 2 * Math.PI * 62; // ~389.55
+    const ring = document.getElementById("ringProgress");
+    ring.style.strokeDashoffset = circumference;
+    requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = circumference * (1 - pct);
+    });
+
+    let msg, badge;
+    if (pct === 1) {
+        badge = "🏆 मेवाती उस्ताद!";
+        msg = "वाह! सभी जवाब बिल्कुल सही — मेवाती भाषा पर आपकी पकड़ शानदार है!";
+    } else if (pct >= 0.7) {
+        badge = "🌟 बेहतरीन प्रदर्शन!";
+        msg = "बहुत बढ़िया! थोड़ी और अभ्यास से आप पूरे नंबर हासिल कर लेंगे।";
+    } else if (pct >= 0.4) {
+        badge = "👏 अच्छी कोशिश!";
+        msg = "अच्छा प्रयास! फिर से खेलकर नए मेवाती शब्द और मुहावरे सीखिए।";
+    } else {
+        badge = "📚 सीखने की शुरुआत";
+        msg = "कोई बात नहीं, नियमित अभ्यास से मेवाती शब्द आसानी से याद हो जाएँगे।";
+    }
+
+    document.getElementById("resultBadge").textContent = badge;
     document.getElementById("finalMsg").textContent = msg;
+
+    // Populate Review List
+    const reviewList = document.getElementById("reviewList");
+    reviewList.innerHTML = "";
+    roundHistory.forEach(item => {
+        const div = document.createElement("div");
+        div.className = `review-item ${item.isRight ? "ok" : "bad"}`;
+        div.innerHTML = `
+            <div class="review-words">
+                <strong>${item.mewati}</strong>
+                <span>अर्थ: ${item.correct}</span>
+            </div>
+            <span class="material-symbols-outlined" style="color:${item.isRight ? 'var(--green)' : 'var(--red)'}; font-size:20px;">
+                ${item.isRight ? 'check_circle' : 'cancel'}
+            </span>
+        `;
+        reviewList.appendChild(div);
+    });
+
+    if (pct >= 0.7) {
+        launchConfetti();
+    }
 }
+
+// Lightweight Confetti Celebration
+function launchConfetti() {
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#1e3a8a", "#3b82f6", "#f59e0b", "#16a34a", "#ef4444"];
+    const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 8 + 5,
+        h: Math.random() * 5 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2.2,
+        speedX: Math.random() * 2 - 1,
+        rot: Math.random() * 360,
+        rotSpeed: Math.random() * 6 - 3
+    }));
+
+    let frame = 0;
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rot += p.rotSpeed;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+        });
+        frame++;
+        if (frame < 130) {
+            requestAnimationFrame(draw);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+    draw();
+}
+
+// Share Score
+document.getElementById("shareBtn").addEventListener("click", async () => {
+    const text = `मैंने "मेवाती क्विज़" में ${questions.length} में से ${score} अंक प्राप्त किए! क्या आप मेवाती भाषा के इन शब्दों का अर्थ जानते हैं?`;
+    if (navigator.share) {
+        try {
+            await navigator.share({ title: "मेवाती क्विज़", text });
+        } catch (e) {}
+    } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("shareBtn");
+        const oldHTML = btn.innerHTML;
+        btn.innerHTML = `<span class="material-symbols-outlined">check</span> स्कोर कॉपी हो गया!`;
+        setTimeout(() => (btn.innerHTML = oldHTML), 2000);
+    }
+});
+
+// Keyboard Shortcuts (1-4 to select, Enter for Next)
+document.addEventListener("keydown", (e) => {
+    if (document.getElementById("quizArea").classList.contains("hidden")) return;
+    if (["1", "2", "3", "4"].includes(e.key) && !answered) {
+        const opts = document.querySelectorAll("#optionsBox .option");
+        const idx = parseInt(e.key, 10) - 1;
+        if (opts[idx]) opts[idx].click();
+    } else if (e.key === "Enter" && answered) {
+        goNext();
+    }
+});
 
 document.getElementById("nextBtn").addEventListener("click", goNext);
 document.getElementById("restartBtn").addEventListener("click", startQuiz);
