@@ -91,6 +91,9 @@
         align-items: center;
         justify-content: center;
         overflow: hidden;
+        color: #fff;
+        font-weight: 800;
+        font-size: 18px;
     }
 
     .brand img {
@@ -134,6 +137,11 @@
         padding: 5px 10px;
         border-radius: 999px;
         transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .streak-pill .material-symbols-outlined {
+        font-size: 16px;
+        color: #ea580c;
     }
 
     .streak-pill.bump {
@@ -236,7 +244,7 @@
     .question-eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         font-size: 12.5px;
         font-weight: 700;
         color: var(--primary);
@@ -245,6 +253,10 @@
         padding: 4px 13px;
         border-radius: 999px;
         margin-bottom: 14px;
+    }
+
+    .question-eyebrow .material-symbols-outlined {
+        font-size: 15px;
     }
 
     .question-eyebrow.type-muhavara {
@@ -504,7 +516,9 @@
     }
 
     .result-badge {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         background: var(--accent-soft);
         color: #92400e;
         font-size: 13px;
@@ -512,6 +526,11 @@
         padding: 5px 14px;
         border-radius: 999px;
         margin-bottom: 16px;
+    }
+
+    .result-badge .material-symbols-outlined {
+        font-size: 17px;
+        color: #d97706;
     }
 
     .score-ring-wrap {
@@ -681,10 +700,10 @@
 <header class="topbar">
     <div class="topbar-inner">
         <div class="brand">
-            <div class="brand-logo-wrap">
+            <div class="brand-logo-wrap" id="logoWrap">
                 <img src="https://lh3.googleusercontent.com/d/16mLIcWGIF9xeAYhMUfwy_rPe-pTzEK37"
                      alt="मेवाती क्विज़"
-                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:#fff;font-weight:800;font-size:18px;\'>मे</span>';">
+                     onerror="document.getElementById('logoWrap').textContent='मे';">
             </div>
             <div class="brand-text">
                 <h1>मेवाती क्विज़</h1>
@@ -693,7 +712,8 @@
         </div>
         <div class="stats-group">
             <div class="streak-pill hidden" id="streakPill" title="लगातार सही जवाब">
-                🔥 <span id="streakCount">0</span>
+                <span class="material-symbols-outlined">local_fire_department</span>
+                <span id="streakCount">0</span>
             </div>
             <div class="score-pill" id="scorePill">
                 <span class="material-symbols-outlined">emoji_events</span>
@@ -746,7 +766,10 @@
     </div>
 
     <div class="question-card card-animate" id="questionCard">
-        <div class="question-eyebrow" id="questionEyebrow">✨ मेवाती शब्द</div>
+        <div class="question-eyebrow" id="questionEyebrow">
+            <span class="material-symbols-outlined" id="eyebrowIcon">auto_awesome</span>
+            <span id="eyebrowText">मेवाती शब्द</span>
+        </div>
         <div class="question-word" id="questionWord">―</div>
         <div class="question-sub">का सही हिंदी अर्थ चुनें</div>
     </div>
@@ -762,7 +785,10 @@
 <!-- Result Area -->
 <main class="container hidden" id="resultContent">
     <div class="result-card">
-        <div class="result-badge" id="resultBadge">क्विज़ पूर्ण!</div>
+        <div class="result-badge">
+            <span class="material-symbols-outlined" id="badgeIcon">emoji_events</span>
+            <span id="resultBadgeText">क्विज़ पूर्ण!</span>
+        </div>
 
         <div class="score-ring-wrap">
             <svg viewBox="0 0 148 148">
@@ -971,15 +997,21 @@ function renderQuestion() {
     document.getElementById("questionWord").textContent = q.mewati;
 
     const eyebrow = document.getElementById("questionEyebrow");
+    const eyebrowIcon = document.getElementById("eyebrowIcon");
+    const eyebrowText = document.getElementById("eyebrowText");
+
     eyebrow.className = "question-eyebrow";
     if (q.label === "मुहावरा") {
         eyebrow.classList.add("type-muhavara");
-        eyebrow.textContent = "💬 मेवाती मुहावरा";
+        eyebrowIcon.textContent = "chat_bubble";
+        eyebrowText.textContent = "मेवाती मुहावरा";
     } else if (q.label === "कहावत") {
         eyebrow.classList.add("type-kahawat");
-        eyebrow.textContent = "📜 मेवाती कहावत";
+        eyebrowIcon.textContent = "history_edu";
+        eyebrowText.textContent = "मेवाती कहावत";
     } else {
-        eyebrow.textContent = "✨ मेवाती शब्द";
+        eyebrowIcon.textContent = "auto_awesome";
+        eyebrowText.textContent = "मेवाती शब्द";
     }
 
     const total = questions.length;
@@ -1075,29 +1107,34 @@ function showResult() {
     document.getElementById("statStreak").textContent = bestStreak;
 
     // Animate SVG Ring
-    const circumference = 2 * Math.PI * 62; // ~389.55
+    const circumference = 2 * Math.PI * 62;
     const ring = document.getElementById("ringProgress");
     ring.style.strokeDashoffset = circumference;
     requestAnimationFrame(() => {
         ring.style.strokeDashoffset = circumference * (1 - pct);
     });
 
-    let msg, badge;
+    let msg, badgeText, badgeIcon;
     if (pct === 1) {
-        badge = "🏆 मेवाती उस्ताद!";
+        badgeIcon = "workspace_premium";
+        badgeText = "मेवाती उस्ताद!";
         msg = "वाह! सभी जवाब बिल्कुल सही — मेवाती भाषा पर आपकी पकड़ शानदार है!";
     } else if (pct >= 0.7) {
-        badge = "🌟 बेहतरीन प्रदर्शन!";
+        badgeIcon = "star";
+        badgeText = "बेहतरीन प्रदर्शन!";
         msg = "बहुत बढ़िया! थोड़ी और अभ्यास से आप पूरे नंबर हासिल कर लेंगे।";
     } else if (pct >= 0.4) {
-        badge = "👏 अच्छी कोशिश!";
+        badgeIcon = "thumb_up";
+        badgeText = "अच्छी कोशिश!";
         msg = "अच्छा प्रयास! फिर से खेलकर नए मेवाती शब्द और मुहावरे सीखिए।";
     } else {
-        badge = "📚 सीखने की शुरुआत";
+        badgeIcon = "menu_book";
+        badgeText = "सीखने की शुरुआत";
         msg = "कोई बात नहीं, नियमित अभ्यास से मेवाती शब्द आसानी से याद हो जाएँगे।";
     }
 
-    document.getElementById("resultBadge").textContent = badge;
+    document.getElementById("badgeIcon").textContent = badgeIcon;
+    document.getElementById("resultBadgeText").textContent = badgeText;
     document.getElementById("finalMsg").textContent = msg;
 
     // Populate Review List
@@ -1167,20 +1204,40 @@ function launchConfetti() {
     draw();
 }
 
+// Copy helper with iframe fallback
+function copyTextSafe(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
 // Share Score
 document.getElementById("shareBtn").addEventListener("click", async () => {
     const text = `मैंने "मेवाती क्विज़" में ${questions.length} में से ${score} अंक प्राप्त किए! क्या आप मेवाती भाषा के इन शब्दों का अर्थ जानते हैं?`;
     if (navigator.share) {
         try {
             await navigator.share({ title: "मेवाती क्विज़", text });
+            return;
         } catch (e) {}
-    } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        const btn = document.getElementById("shareBtn");
-        const oldHTML = btn.innerHTML;
-        btn.innerHTML = `<span class="material-symbols-outlined">check</span> स्कोर कॉपी हो गया!`;
-        setTimeout(() => (btn.innerHTML = oldHTML), 2000);
     }
+    await copyTextSafe(text);
+    const btn = document.getElementById("shareBtn");
+    const oldHTML = btn.innerHTML;
+    btn.innerHTML = `<span class="material-symbols-outlined">check</span> स्कोर कॉपी हो गया!`;
+    setTimeout(() => (btn.innerHTML = oldHTML), 2000);
 });
 
 // Keyboard Shortcuts (1-4 to select, Enter for Next)
