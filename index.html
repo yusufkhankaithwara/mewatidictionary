@@ -1048,21 +1048,103 @@ body.dark-mode .synonym-block, body.dark-mode .opposite-block, body.dark-mode .r
             justify-content: center;
             align-items: center;
         }
-        .loading-logo {
-            width: 120px;
-            height: auto;
-            border-radius: 16px;
-            animation: logoAnimation 3s infinite ease-in-out;
-        }
-        @keyframes logoAnimation {
-            0%   { transform: scale(1); opacity: 0.6; }
-            50%  { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(1); opacity: 0.6; }
-        }
-        body.dark-mode .loading-logo {
-            filter: drop-shadow(0 0 10px rgba(100, 200, 255, 0.6));
-        }
-        #errorMessage {
+  .loading-text-logo {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.2px;
+    animation: logoFloatPulse 2.4s ease-in-out infinite;
+}
+
+.loading-text-logo .lt-badge {
+    position: relative;
+    overflow: hidden;
+    background-color: #800000;
+    color: #ffffff;
+    font-weight: 500;
+    padding: 3px 13px 4px 13px;
+    border-radius: 14px 0 14px 0;
+    line-height: 1.15;
+    display: inline-block;
+    box-shadow: 0 3px 10px rgba(128, 0, 0, 0.22);
+    animation: badgeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* बैज के ऊपर से गुज़रने वाली हल्की सफ़ेद चमक (Shimmer) */
+.loading-text-logo .lt-badge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.38) 50%,
+        transparent 100%
+    );
+    animation: badgeShimmer 2s ease-in-out infinite;
+}
+
+.loading-text-logo .lt-plain {
+    color: #800000;
+    font-weight: 400;
+    line-height: 1.15;
+    display: inline-block;
+    animation: textSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.dark-mode .loading-text-logo .lt-plain {
+    color: #f1f5f9;
+}
+
+body.dark-mode .loading-text-logo .lt-badge {
+    box-shadow: 0 3px 12px rgba(255, 120, 120, 0.25);
+}
+
+@keyframes badgeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-14px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes textSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes badgeShimmer {
+    0% {
+        left: -120%;
+    }
+    55%, 100% {
+        left: 140%;
+    }
+}
+
+@keyframes logoFloatPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+}
+     #errorMessage {
             position: fixed;
             bottom: 20px;
             left: 50%;
@@ -1596,10 +1678,12 @@ body.dark-mode .word-divider {
 </head>
 <body>
     <div id="loadingIndicator">
-        <div class="loading-wrapper">
-            <img src="https://lh3.googleusercontent.com/d/12Vbap2mMbSYJZqUbwY36OvnE4V1XDIU7" class="loading-logo" alt="Logo">
+    <div class="loading-wrapper">
+        <div class="loading-text-logo">
+            <span class="lt-badge">Mewati</span> <span class="lt-plain">Dictionary</span>
         </div>
     </div>
+</div>
     <div id="errorMessage"></div>
     <div class="search-container">
         <span class="logo-container">
@@ -1824,6 +1908,9 @@ body.dark-mode .word-divider {
             <div id="related"></div>
         </div>
     </div>
+<footer style="margin-top: auto; width: 100%; text-align: center; font-size: 12px; color: #777; padding: 16px 12px 20px; box-sizing: border-box;">
+        © 2026 Mewati Dictionary
+    </footer>
     <div id="feedbackModal">
         <h3>अपना सुझाव दें</h3>
         <textarea id="feedbackInput" placeholder="यहाँ अपना सुझाव या प्रतिक्रिया लिखें..."></textarea>
