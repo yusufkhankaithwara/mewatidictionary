@@ -75,7 +75,7 @@ body {
     flex-direction: column;
 }
 
-button, input {
+button, input, select {
     font: inherit;
 }
 
@@ -218,7 +218,7 @@ main {
     max-width: 620px;
 }
 
-/* SEARCH PANEL - STICKY */
+/* STICKY SEARCH PANEL */
 
 .search-panel {
     position: sticky;
@@ -292,6 +292,37 @@ main {
     justify-content: center;
     padding: 5px;
 }
+
+/* CATEGORY FILTER */
+
+.category-filter {
+    margin-top: 14px;
+}
+
+.category-filter .search-label {
+    margin-bottom: 7px;
+}
+
+.category-filter select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #faf9f6;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+}
+
+.category-filter select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128,0,0,.08);
+}
+
+/* SEARCH INFO */
 
 .search-info {
     display: flex;
@@ -678,6 +709,15 @@ footer p {
         font-size: 13px;
     }
 
+    .category-filter {
+        margin-top: 10px;
+    }
+
+    .category-filter select {
+        height: 42px;
+        font-size: 13px;
+    }
+
     .search-info {
         margin-top: 9px;
     }
@@ -775,7 +815,7 @@ footer p {
 
         <a href="index.html" class="home-btn">
             <span class="material-symbols-outlined">search</span>
-            मेवाती शब्दकोश
+            शब्दकोश
         </a>
 
     </div>
@@ -835,6 +875,23 @@ footer p {
 
         </div>
 
+        <!-- CATEGORY FILTER -->
+
+        <div class="category-filter">
+
+            <label class="search-label" for="categorySelect">
+                वाक्यों की श्रेणी चुनें
+            </label>
+
+            <select
+                id="categorySelect"
+                aria-label="श्रेणी के अनुसार वाक्य छाँटें"
+            >
+                <option value="all">सभी श्रेणियाँ</option>
+            </select>
+
+        </div>
+
         <div class="search-info">
 
             <span class="result-count" id="countBadge" aria-live="polite">
@@ -842,7 +899,7 @@ footer p {
             </span>
 
             <span class="search-hint">
-                🔍 तीनों भाषाओं में खोजें
+                🔍 तीनों भाषाओं और श्रेणियों में खोजें
             </span>
 
         </div>
@@ -896,6 +953,7 @@ const SHEET_URL =
 
 const grid = document.getElementById("phrasesGrid");
 const searchInput = document.getElementById("phraseSearch");
+const categorySelect = document.getElementById("categorySelect");
 const statusBox = document.getElementById("statusBox");
 const countBadge = document.getElementById("countBadge");
 const clearBtn = document.getElementById("clearSearch");
@@ -978,7 +1036,8 @@ async function loadPhrasesFromSheet() {
             return {
                 hindi: getValue(0),
                 english: getValue(1),
-                mewati: getValue(2)
+                mewati: getValue(2),
+                category: getValue(3)
             };
 
         }).filter(item => {
@@ -991,6 +1050,7 @@ async function loadPhrasesFromSheet() {
 
         });
 
+        loadCategories();
         renderPhrases();
 
     } catch (error) {
@@ -1005,6 +1065,51 @@ async function loadPhrasesFromSheet() {
             "cloud_off"
         );
 
+    }
+
+}
+
+/* LOAD CATEGORY OPTIONS */
+
+function loadCategories() {
+
+    const categories = [
+        ...new Set(
+            phrasesData
+                .map(item => item.category.trim())
+                .filter(category => category !== "")
+        )
+    ];
+
+    categories.sort((a, b) => a.localeCompare(b, "hi"));
+
+    const previousSelection = categorySelect.value;
+
+    categorySelect.replaceChildren();
+
+    const allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = "सभी श्रेणियाँ";
+
+    categorySelect.appendChild(allOption);
+
+    categories.forEach(category => {
+
+        const option = document.createElement("option");
+
+        option.value = category;
+        option.textContent = category;
+
+        categorySelect.appendChild(option);
+
+    });
+
+    /* Keep previous selected category if it still exists */
+
+    if (categories.includes(previousSelection)) {
+        categorySelect.value = previousSelection;
+    } else {
+        categorySelect.value = "all";
     }
 
 }
@@ -1155,17 +1260,30 @@ function renderPhrases() {
         .trim()
         .toLocaleLowerCase();
 
+    const selectedCategory = categorySelect.value;
+
     grid.replaceChildren();
 
     clearBtn.style.display = query ? "flex" : "none";
 
     const filtered = phrasesData.filter(item => {
 
-        return (
-            item.hindi.toLocaleLowerCase().includes(query) ||
-            item.mewati.toLocaleLowerCase().includes(query) ||
-            item.english.toLocaleLowerCase().includes(query)
-        );
+        const hindi = item.hindi.toLocaleLowerCase();
+        const mewati = item.mewati.toLocaleLowerCase();
+        const english = item.english.toLocaleLowerCase();
+        const category = item.category.toLocaleLowerCase();
+
+        const matchesSearch =
+            hindi.includes(query) ||
+            mewati.includes(query) ||
+            english.includes(query) ||
+            category.includes(query);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            item.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
 
     });
 
@@ -1175,9 +1293,11 @@ function renderPhrases() {
     if (filtered.length === 0) {
 
         showStatus(
-            query ? "कोई वाक्य नहीं मिला" : "अभी कोई वाक्य उपलब्ध नहीं है",
-            query
-                ? "कृपया कोई दूसरा शब्द या वाक्य खोजकर देखें।"
+            query || selectedCategory !== "all"
+                ? "कोई वाक्य नहीं मिला"
+                : "अभी कोई वाक्य उपलब्ध नहीं है",
+            query || selectedCategory !== "all"
+                ? "कृपया कोई दूसरा शब्द या वाक्य खोजकर देखें या सभी श्रेणियाँ चुनें।"
                 : "वाक्य उपलब्ध होने पर यहाँ दिखाई देंगे।",
             "search_off"
         );
@@ -1211,6 +1331,10 @@ searchInput.addEventListener("input", () => {
 
 });
 
+/* CATEGORY CHANGE */
+
+categorySelect.addEventListener("change", renderPhrases);
+
 /* CLEAR SEARCH */
 
 clearBtn.addEventListener("click", () => {
@@ -1231,6 +1355,7 @@ async function copyPhrase(item) {
 `हिन्दी: ${item.hindi}
 मेवाती: ${item.mewati}
 English: ${item.english}
+श्रेणी: ${item.category}
 — Mewati Dictionary
 https://mewatidictionary.in/phrases`;
 
