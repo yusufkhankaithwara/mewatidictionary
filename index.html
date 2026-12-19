@@ -1621,7 +1621,7 @@ body.dark-mode .clear-icon {
     cursor: pointer;
     font-size: 13px;
     font-weight: bold;
-    display: inline-flex;
+    display: none;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
@@ -2438,6 +2438,8 @@ function toggleLetterLanguage() {
                 button.onclick = () => filterByLetter(letter);
                 lettersWrapper.appendChild(button);
             });
+            const langBtn = document.getElementById("letterLangToggleBtn");
+            if (langBtn) langBtn.style.display = "inline-flex";
         }
         let activeLetter = null;
         function filterByLetter(letter) {
