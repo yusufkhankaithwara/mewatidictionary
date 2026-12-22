@@ -1677,15 +1677,15 @@ body.dark-mode .word-divider {
     </style>
 </head>
 <body>
-    <div id="loadingIndicator">
+    <div id="loadingIndicator" data-nosnippet>
     <div class="loading-wrapper">
         <div class="loading-text-logo">
             <span class="lt-badge">Mewati</span> <span class="lt-plain">Dictionary</span>
         </div>
     </div>
 </div>
-    <div id="errorMessage"></div>
-    <div class="search-container">
+    <div id="errorMessage" data-nosnippet></div>
+    <div class="search-container" data-nosnippet>
         <span class="logo-container">
             <img src="https://lh3.googleusercontent.com/d/16mLIcWGIF9xeAYhMUfwy_rPe-pTzEK37" alt="Logo" class="app-logo">
         </span>
@@ -1785,7 +1785,7 @@ body.dark-mode .word-divider {
     </div>
     
        <!-- लेटर बार और एक्शन बटन कंटेनर -->
-    <div id="letterFilter">
+    <div id="letterFilter" data-nosnippet>
         <button id="letterLangToggleBtn" class="lang-toggle-btn" onclick="toggleLetterLanguage()" title="भाषा बदलें (हिन्दी / मेवाती)">हिं</button>
         <div id="lettersWrapper"></div>
             </div>
@@ -1797,11 +1797,11 @@ body.dark-mode .word-divider {
 </div>
 
     <div class="content-container">
-        <div id="adminFeedbackBlock" style="display: none; margin: 10px 20px;">
+        <div id="adminFeedbackBlock" data-nosnippet style="display: none; margin: 10px 20px;">
             <h3 style="font-size: 16px; color: #007bff; margin-bottom: 12px; text-align: left;">यूज़र्स द्वारा भेजे गए सुझाव</h3>
             <div id="adminFeedbackContainer"></div>
         </div>
-        <div id="adminWordsBlock" style="display: none; margin: 10px 10px; overflow-x: auto;">
+        <div id="adminWordsBlock" data-nosnippet style="display: none; margin: 10px 10px; overflow-x: auto;">
             <h3 style="font-size: 16px; color: #28a745; margin-bottom: 12px; text-align: left;">यूज़र्स द्वारा सुझाए गए नए शब्द</h3>
             <table class="admin-words-table">
                 <thead>
@@ -1862,7 +1862,7 @@ body.dark-mode .word-divider {
         <p id="imageLabel"></p>
         
         <!-- एडमिन इमेज अपलोड / डिलीट ब्लॉक -->
-        <div id="adminImageControlBlock">
+        <div id="adminImageControlBlock" data-nosnippet>
             <input type="file" id="adminImageFileInput" accept="image/*" style="display: none;" onchange="handleAdminImageSelect(event)">
             <button id="adminAddImageBtn" class="admin-img-action-btn" onclick="document.getElementById('adminImageFileInput').click()">
                 <span class="material-symbols-outlined" style="font-size: 16px;">add_photo_alternate</span> चित्र जोड़ें
@@ -1908,10 +1908,9 @@ body.dark-mode .word-divider {
             <div id="related"></div>
         </div>
     </div>
-<footer style="margin-top: auto; width: 100%; text-align: center; font-size: 12px; color: #777; padding: 16px 12px 20px; box-sizing: border-box;">
-        © 2026 Mewati Dictionary
+<footer data-nosnippet style="margin-top: auto; width: 100%; text-align: center; font-size: 12px; color: #777; padding: 16px 12px 20px; box-sizing: border-box;">        © 2026 Mewati Dictionary
     </footer>
-    <div id="feedbackModal">
+    <div id="feedbackModal" data-nosnippet>
         <h3>अपना सुझाव दें</h3>
         <textarea id="feedbackInput" placeholder="यहाँ अपना सुझाव या प्रतिक्रिया लिखें..."></textarea>
         <div class="feedback-btn-group">
@@ -1919,7 +1918,7 @@ body.dark-mode .word-divider {
             <button class="feedback-submit-btn" onclick="sendFeedback()">भेजें</button>
         </div>
     </div>
-    <div id="aboutSection">
+    <div id="aboutSection" data-nosnippet>
         <h3>हमारे बारे में</h3>
         <p>यह हिंदी-मेवाती-अंग्रेज़ी शब्दकोश मेवाती भाषा के संरक्षण, संवर्धन और सुव्यवस्थित दस्तावेजीकरण का एक समर्पित प्रयास है। इसका उद्देश्य मेवाती शब्द-संपदा को संकलित कर विद्यार्थियों, शोधार्थियों और भाषा-प्रेमियों तक प्रमाणिक रूप में पहुँचाना है।
 
