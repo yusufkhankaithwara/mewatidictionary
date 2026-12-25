@@ -1262,12 +1262,35 @@ body.dark-mode .couplet-item {
             text-align: center;
             display: none;
         }
-        .duplicate-slider {
+               .duplicate-slider {
             display: flex;
             overflow-x: auto;
+            overflow-y: hidden;
             gap: 15px;
             padding-top: 10px;
+            padding-bottom: 6px;
             align-items: flex-start;
+            transition: height 0.25s ease;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: #bbb transparent;
+        }
+        .duplicate-slider::-webkit-scrollbar,
+        .trending-slider::-webkit-scrollbar {
+            height: 4px;
+        }
+        .duplicate-slider::-webkit-scrollbar-track,
+        .trending-slider::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .duplicate-slider::-webkit-scrollbar-thumb,
+        .trending-slider::-webkit-scrollbar-thumb {
+            background: #bbb;
+            border-radius: 10px;
+        }
+        body.dark-mode .duplicate-slider::-webkit-scrollbar-thumb,
+        body.dark-mode .trending-slider::-webkit-scrollbar-thumb {
+            background: #555;
         }
         .duplicate-card {
             background-color: #e6f0fa;
@@ -1279,6 +1302,7 @@ body.dark-mode .couplet-item {
             box-sizing: border-box;
             text-align: center;
             height: auto;
+            scroll-snap-align: start;
         }
         body.dark-mode .duplicate-card {
             background-color: #333;
@@ -1343,6 +1367,66 @@ body.dark-mode .couplet-item {
             color: #e0e0e0;
             background: #1a1a1a;
         }
+       /* ट्रेंडिंग शब्द कार्ड स्टाइल */
+        .trending-section {
+            position: relative;
+            margin: 10px 20px;
+            text-align: center;
+            display: none;
+        }
+        .trending-section h2 {
+            font-size: 12px;
+            color: #ffffff;
+            margin: 0 0 5px 0;
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #800000;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid #a83232;
+            z-index: 2;
+        }
+        .trending-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-top: 10px;
+            padding-bottom: 6px;
+            align-items: stretch;
+            scrollbar-width: thin;
+            scrollbar-color: #bbb transparent;
+        }
+        .trending-card {
+            background-color: #800000;
+            color: #ffffff;
+            padding: 20px 16px;
+            border-radius: 10px;
+            border: 1px solid #600000;
+            flex: 0 0 85%;
+            box-sizing: border-box;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .trending-card:active {
+            transform: scale(0.98);
+        }
+        .trending-word {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .trending-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            margin: 10px 0;
+        }
+        .trending-hindi {
+            font-size: 14px;
+            color: #f3e5e5;
+        }
+
         .logo-container {
             display: flex;
             align-items: center;
@@ -1901,6 +1985,11 @@ body.dark-mode .word-divider {
             <h2 class="duplicate-heading">समान मेवाती शब्द</h2>
             <div class="duplicate-slider" id="duplicateSlider"></div>
         </div>
+        <div class="trending-section" id="trendingSection" style="display:none;">
+            <h2>ट्रेंडिंग शब्द</h2>
+            <div class="trending-slider" id="trendingSlider"></div>
+        </div>
+
         <ul id="suggestions"></ul>
         <div class="word-header-row" style="display: flex; align-items: center; justify-content: space-between; margin: 10px 20px 4px;">
     <h1 id="mainWordTitle" class="main-word-title" style="margin: 0; line-height: 1.2; padding-right: 85px; word-wrap: break-word;"></h1>
@@ -2332,6 +2421,7 @@ function toggleLetterLanguage() {
                         initializeTrie();
                         initializeWordOfTheDay();
                         initializeDuplicateMewatiWords();
+                        initializeTrendingWords();
                         loadingIndicator.style.opacity = "0";
                         setTimeout(() => { loadingIndicator.style.display = "none"; }, 300);
                         fetchFreshData();
@@ -2361,6 +2451,8 @@ function toggleLetterLanguage() {
                 initializeTrie();
                 initializeWordOfTheDay();
                 initializeDuplicateMewatiWords();
+                       initializeTrendingWords();
+
                 
                 if (errorMessage) errorMessage.style.display = "none";
 
@@ -2410,7 +2502,9 @@ function toggleLetterLanguage() {
                     mewatiTranslit2: row[22] ? row[22].split(", ").map(t => t.trim()) : [],
                     subject: row[23] ? row[23].split(",").map(t => t.trim()) : [],
                     plural: row[24] ? row[24].split(",").map(t => t.trim()) : [],
-                    audio: row[25] ? row[25].split(",").map(t => t.trim()) : []
+                                        audio: row[25] ? row[25].split(",").map(t => t.trim()) : [],
+                                        trending: row[26] ? String(row[26]).trim() : ""
+
                 });
             }
             window.allMewatiWords = new Set();
@@ -2581,6 +2675,8 @@ function toggleLetterLanguage() {
                 showResult(selectedWord);
                 toggleClearIcon();
                 document.getElementById("duplicateSection").style.display = "none";
+document.getElementById("trendingSection").style.display = "none";
+
                 document.getElementById("wordOfTheDay").style.display = "none";
             };
 
@@ -2654,6 +2750,31 @@ function toggleLetterLanguage() {
             URL.revokeObjectURL(url);
         }
 
+             let dupScrollTimer = null;
+        function updateDuplicateSliderHeight() {
+            const slider = document.getElementById("duplicateSlider");
+            const section = document.getElementById("duplicateSection");
+            if (!slider || !section || section.style.display === "none") return;
+            const cards = slider.querySelectorAll(".duplicate-card");
+            if (!cards.length) return;
+
+            const sliderRect = slider.getBoundingClientRect();
+            let closestCard = cards[0];
+            let minDiff = Infinity;
+
+            cards.forEach(card => {
+                const diff = Math.abs(card.getBoundingClientRect().left - sliderRect.left);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closestCard = card;
+                }
+            });
+
+            if (closestCard && closestCard.offsetHeight > 0) {
+                slider.style.height = (closestCard.offsetHeight + 4) + "px";
+            }
+        }
+
         function initializeDuplicateMewatiWords() {
             const wordMap = {};
             dictionary.forEach((entry, index) => {
@@ -2689,6 +2810,7 @@ function toggleLetterLanguage() {
                                 index: item.index
                             }));
                             document.getElementById("duplicateSection").style.display = "none";
+                            document.getElementById("trendingSection").style.display = "none";
                         };
                         const wordDiv = document.createElement("div");
                         wordDiv.className = "duplicate-word";
@@ -2714,11 +2836,82 @@ function toggleLetterLanguage() {
             });
             if (slider.children.length > 0 && !document.getElementById("wordInput").value.trim() && !activeLetter && !currentSearchType) {
                 document.getElementById("duplicateSection").style.display = "block";
+                requestAnimationFrame(updateDuplicateSliderHeight);
             } else {
                 document.getElementById("duplicateSection").style.display = "none";
+document.getElementById("trendingSection").style.display = "none";
+
+            }
+
+            if (!slider.dataset.heightBound) {
+                slider.dataset.heightBound = "true";
+                slider.addEventListener("scroll", () => {
+                    clearTimeout(dupScrollTimer);
+                    dupScrollTimer = setTimeout(updateDuplicateSliderHeight, 60);
+                }, { passive: true });
+                window.addEventListener("resize", updateDuplicateSliderHeight);
             }
         }
-        function debouncedSuggestions() {
+
+        function initializeTrendingWords() {
+            const slider = document.getElementById("trendingSlider");
+            const section = document.getElementById("trendingSection");
+            if (!slider || !section) return;
+            slider.innerHTML = "";
+
+            const trendingItems = [];
+
+            dictionary.forEach((entry, index) => {
+                if (!entry.trending || !entry.meaning) return;
+                const match = entry.trending.trim().match(/^T(\d*)$/);
+                if (match) {
+                    const mewatiWord = entry.meaning.split(",")[0].trim();
+                    if (!mewatiWord) return;
+                    const order = match[1] ? parseInt(match[1], 10) : 999999;
+                    trendingItems.push({ entry, index, mewatiWord, order });
+                }
+            });
+
+            trendingItems.sort((a, b) => a.order - b.order);
+
+            trendingItems.forEach(({ entry, index, mewatiWord }) => {
+                const card = document.createElement("div");
+                card.className = "trending-card";
+                card.onclick = () => {
+                    document.getElementById("wordInput").value = mewatiWord;
+                    showResult(JSON.stringify({
+                        word: mewatiWord,
+                        type: "mewati",
+                        data: entry,
+                        index: index
+                    }));
+                    section.style.display = "none";
+                };
+
+                const wordDiv = document.createElement("div");
+                wordDiv.className = "trending-word";
+                wordDiv.textContent = mewatiWord;
+
+                const divLine = document.createElement("div");
+                divLine.className = "trending-divider";
+
+                const hindiDiv = document.createElement("div");
+                hindiDiv.className = "trending-hindi";
+                hindiDiv.textContent = entry.hindiWord;
+
+                card.appendChild(wordDiv);
+                card.appendChild(divLine);
+                card.appendChild(hindiDiv);
+                slider.appendChild(card);
+            });
+
+            if (slider.children.length > 0 && !document.getElementById("wordInput").value.trim() && !activeLetter && !currentSearchType) {
+                section.style.display = "block";
+            } else {
+                section.style.display = "none";
+            }
+        }
+          function debouncedSuggestions() {
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(() => {
                 showSuggestions();
@@ -2770,9 +2963,14 @@ function toggleLetterLanguage() {
             if (input || activeLetter) {
                 wordOfTheDayDiv.style.display = "none";
                 document.getElementById("duplicateSection").style.display = "none";
+document.getElementById("trendingSection").style.display = "none";
+
             } else {
                 wordOfTheDayDiv.style.display = "block";
                 document.getElementById("duplicateSection").style.display = "block";
+requestAnimationFrame(updateDuplicateSliderHeight);
+document.getElementById("trendingSection").style.display = document.getElementById("trendingSlider").children.length > 0 ? "block" : "none";
+
             } 
             clearResults();
             if (!input && !activeLetter) {
@@ -3881,6 +4079,8 @@ actionButtons.style.display = "flex";
             document.getElementById("related").innerHTML = relatedText;
             document.getElementById("wordOfTheDay").style.display = "none";
             document.getElementById("duplicateSection").style.display = "none";
+document.getElementById("trendingSection").style.display = "none";
+
             document.getElementById("adminFeedbackBlock").style.display = "none";
             document.getElementById("adminWordsBlock").style.display = "none";
         }
@@ -3975,6 +4175,8 @@ actionButtons.style.display = "flex";
             input.value = word;
             document.getElementById("wordOfTheDay").style.display = "none";
             document.getElementById("duplicateSection").style.display = "none";
+document.getElementById("trendingSection").style.display = "none";
+
 
             const exactMatches = [];
             dictionary.forEach((entry, idx) => {
@@ -4187,6 +4389,9 @@ if (langBtn) langBtn.style.display = "inline-flex";
             clearResults();
             document.getElementById("wordOfTheDay").style.display = "block";
             document.getElementById("duplicateSection").style.display = "block";
+requestAnimationFrame(updateDuplicateSliderHeight);
+document.getElementById("trendingSection").style.display = document.getElementById("trendingSlider").children.length > 0 ? "block" : "none";
+
             window.scrollTo({ top: 0, behavior: "smooth" });
         };
         document.addEventListener('click', function(event) {
@@ -4214,6 +4419,8 @@ if (langBtn) langBtn.style.display = "inline-flex";
             initializeTrie();
             initializeWordOfTheDay();
             initializeDuplicateMewatiWords();
+                       initializeTrendingWords();
+
             checkUrlAndOpenWord();
             if (localStorage.getItem("darkMode") === "true") {
                 document.body.classList.add("dark-mode");
@@ -4243,6 +4450,9 @@ if (langBtn) langBtn.style.display = "inline-flex";
                 clearResults();
                 document.getElementById("wordOfTheDay").style.display = "block";
                 document.getElementById("duplicateSection").style.display = "block";
+requestAnimationFrame(updateDuplicateSliderHeight);
+document.getElementById("trendingSection").style.display = document.getElementById("trendingSlider").children.length > 0 ? "block" : "none";
+
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
             
@@ -4456,6 +4666,8 @@ if (langBtn) langBtn.style.display = "inline-flex";
         document.getElementById("adminWordsBlock").style.display = "none";
         document.getElementById("wordOfTheDay").style.display = "none";
         document.getElementById("duplicateSection").style.display = "none";
+document.getElementById("trendingSection").style.display = "none";
+
         try {
           const querySnapshot = await getDocs(collection(db, "feedbacks"));
           if (querySnapshot.empty) {
@@ -4511,6 +4723,8 @@ if (langBtn) langBtn.style.display = "inline-flex";
         document.getElementById("adminFeedbackBlock").style.display = "none";
         document.getElementById("wordOfTheDay").style.display = "none";
         document.getElementById("duplicateSection").style.display = "none";
+document.getElementById("trendingSection").style.display = "none";
+
         try {
             const querySnapshot = await getDocs(collection(db, "suggested_words"));
             if (querySnapshot.empty) {
