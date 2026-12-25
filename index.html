@@ -53,14 +53,16 @@
             flex-direction: column; 
             align-items: center; 
             transition: background-color 0.3s, color 0.3s;
-            background: #f4f6f9;
+            background: #f4f6f9
+;
             line-height: 1.6;
             letter-spacing: 0.2px;
         }
         
         body.dark-mode {
             background-color: #1a1a1a;
-            color: #0f172a;
+            color: #0f172a
+;
         }
         body.large-text {
             font-size: 18px;
@@ -74,7 +76,7 @@
         body.large-text #suggestions li span {
             font-size: 14px;
         }
-        body.large-text #wordType,
+                body.large-text #wordType,
         body.large-text #oppositeGenderLine,
         body.large-text #pluralLine,
         body.large-text #subjectLine {
@@ -132,14 +134,14 @@
             display: flex;
             align-items: center; 
         }
-        input { 
-            height: 42px;
-            padding: 0 35px;
+                input { 
+            height: 42px;                     /* नई ऊँचाई */
+            padding: 0 35px;                  /* वर्टिकली सेंटर टेक्स्ट */
             width: 100%; 
             box-sizing: border-box; 
-            border-radius: 24px;
-            background: #f4f6f9;
-            border: 1px solid #e2e8f0;
+            border-radius: 24px;              /* पिल शेप राउंड */
+            background: #f4f6f9;              /* नए कोड का लाइट बॉडी कलर */
+            border: 1px solid #e2e8f0;        /* हल्का सॉफ्ट बॉर्डर */
             font-size: 15px; 
             color: #1f2937; 
             outline: none;
@@ -200,41 +202,41 @@
             align-items: center;
         }
         #filterActionButtons {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-            margin-left: auto;              
-        }
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: auto;              
+}
         
-        .action-bar-btn {
-            background: #DCE8FA;
-            color: #ffffff;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background-color 0.2s, transform 0.1s;
-            padding: 0;
-            flex-shrink: 0;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .action-bar-btn .material-symbols-outlined {
-            font-size: 18px;
-            color: #346399;
-        }
-        body.dark-mode .action-bar-btn {
-            background: #2a2a2a;
-            color: #ffffff;
-        }
-        body.dark-mode .action-bar-btn .material-symbols-outlined {
-            color: #ffffff;
-        }
+.action-bar-btn {
+    background: #DCE8FA;
+    color: #ffffff;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    padding: 0;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.action-bar-btn .material-symbols-outlined {
+    font-size: 18px;
+    color: #346399;                  /* सफ़ेद आइकन */
+}
+body.dark-mode .action-bar-btn {
+    background: #2a2a2a;              /* डार्क मोड में भाषा बटन जैसा बैकग्राउंड */
+    color: #ffffff;
+}
+body.dark-mode .action-bar-btn .material-symbols-outlined {
+    color: #ffffff;                  /* डार्क मोड में भी सफ़ेद आइकन */
+}
         #stickyWordContainer {
             position: fixed;
             top: 100px;
@@ -358,7 +360,7 @@
         body.dark-mode #suggestions li span {
             color: #aaa;
         }
-        #wordType, #oppositeGenderLine, #subjectLine, #pluralLine {    
+                #wordType, #oppositeGenderLine, #subjectLine, #pluralLine {    
             color: #666;
             font-size: 10px;
             margin: 5px 20px;
@@ -373,65 +375,70 @@
         body.dark-mode #oppositeGenderLine span {
             color: #ffffff !important;
         }
-        #result { 
-            margin: 0;
-            display: none; 
-        }
-        #englishMeaning { 
-            margin: 0; 
-            display: none; 
-        }
-        body.dark-mode #englishMeaning {
-            color: #bbb !important;
-        }
+         #result { 
+    margin: 0;
+    display: none; 
+}
+#englishMeaning { 
+    margin: 0; 
+    display: none; 
+}
+body.dark-mode #englishMeaning {
+    color: #bbb !important;
+}
 
-        .result-heading {
-            font-size: 14px;
-            color: #888;
-            margin: 5px 20px;
-        }
-        body.dark-mode .result-heading {
-            color: #bbb;
-        }
+/* हेडिंग बॉक्स के बाहर रहेगी */
+.result-heading {
+    font-size: 14px;
+    color: #888;
+    margin: 5px 20px;
+}
+body.dark-mode .result-heading {
+    color: #bbb;
+}
 
-        .result-box {
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            margin: 0 20px 10px;
-            padding: 10px 15px;
-            background: #ffffff;
-            line-height: 1.8;
-            color: #888888;
-        }
-        body.dark-mode .result-box {
-            background: #333;
-            border-color: #555;
-            color: #e0e0e0;
-        }
+/* परिणाम का बॉक्स */
+.result-box {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin: 0 20px 10px;
+    padding: 10px 15px;
+    background: #ffffff;
+    line-height: 1.8;
+    color: #888888;
+}
+body.dark-mode .result-box {
+    background: #333;
+    border-color: #555;
+    color: #e0e0e0;
+}
 
-        .result-box > div {
-            position: relative;
-            padding-left: 22px;
-            margin-bottom: 6px;
-            line-height: 1.6;
-        }
-        .result-box > div:last-child {
-            margin-bottom: 0;
-        }
 
-        .res-bullet {
-            position: absolute;
-            left: 2px;
-            top: 0;
-            color: #800000;
-            font-size: 16px;
-            font-weight: bold;
-            line-height: inherit;
-        }
-        body.dark-mode .res-bullet {
-            color: #ffffff;
-        }
-        #result .highlight-word,
+/* प्रत्येक अर्थ की पंक्ति (टेक्स्ट को सीध में रखने के लिए) */
+.result-box > div {
+    position: relative;
+    padding-left: 22px;        /* दूसरी लाइन को बुलेट के नीचे आने से रोकेगा */
+    margin-bottom: 6px;
+    line-height: 1.6;
+}
+.result-box > div:last-child {
+    margin-bottom: 0;
+}
+
+/* बुलेट को बाईं तरफ फिक्स करना */
+.res-bullet {
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: #800000;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: inherit;
+}
+body.dark-mode .res-bullet {
+    color: #ffffff;
+}
+       #result .highlight-word,
         #englishMeaning .highlight-word {
             color: #000;
             font-weight: bold;
@@ -537,35 +544,36 @@
         body.dark-mode .unclickable-btn:hover {
             background: #999999;
         }
-        .non-clickable-chip {
-            display: inline-block;
-            padding: 5px 10px;
-            margin: 2px 2px 2px 0;
-            color: #1a1a1a;
-            background: #f4f6f9;
-            border-radius: 20px;
-            cursor: default;
-        }
-        body.dark-mode .non-clickable-chip {
-            background: #444;
-            color: #e0e0e0;
-        }
-        .opp-gender-non-clickable {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            padding: 1px 6px;
-            margin: 0 4px 0 0;
-            color: #1a1a1a;
-            border-radius: 3px;
-            font-size: 10px;
-            display: inline-block;
-            cursor: default;
-        }
-        body.dark-mode .opp-gender-non-clickable {
-            background: #3a3a3a;
-            border-color: #555;
-            color: #e0e0e0;
-        }
+.non-clickable-chip {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 2px 2px 2px 0;
+    color: #1a1a1a;
+    background: #f4f6f9;
+    border-radius: 20px;
+    cursor: default;
+}
+body.dark-mode .non-clickable-chip {
+    background: #444;
+    color: #e0e0e0;
+}
+.opp-gender-non-clickable {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 1px 6px;
+    margin: 0 4px 0 0;
+    color: #1a1a1a;
+    border-radius: 3px;
+    font-size: 10px;
+    display: inline-block;
+    cursor: default;
+}
+body.dark-mode .opp-gender-non-clickable {
+    background: #3a3a3a;
+    border-color: #555;
+    color: #e0e0e0;
+}
+
 
         .unclickable-text { 
             color: #4682b4; 
@@ -674,18 +682,18 @@
             margin: 0;
         }
         .synonym-block, .opposite-block, .rhyme-block, .related-block, .proverb-block, .idiom-block { 
-            border: 1px solid #ccc; 
-            border-radius: 10px; 
-            margin: 0 20px 10px; 
-            padding: 10px 10px 10px 15px; 
-            background: #ffffff;
-            display: none; 
-            transition: background-color 0.3s, border-color 0.3s;
-        }
-        body.dark-mode .synonym-block, body.dark-mode .opposite-block, body.dark-mode .rhyme-block, body.dark-mode .related-block, body.dark-mode .proverb-block, body.dark-mode .idiom-block {
-            background: #333;
-            border-color: #555;
-        }
+    border: 1px solid #ccc; 
+    border-radius: 10px; 
+    margin: 0 20px 10px; 
+    padding: 10px 10px 10px 15px; 
+    background: #ffffff;
+    display: none; 
+    transition: background-color 0.3s, border-color 0.3s;
+}
+body.dark-mode .synonym-block, body.dark-mode .opposite-block, body.dark-mode .rhyme-block, body.dark-mode .related-block, body.dark-mode .proverb-block, body.dark-mode .idiom-block {
+    background: #333;
+    border-color: #555;
+}
         .settings-menu {
             position: absolute;
             top: 45px;
@@ -737,7 +745,7 @@
             color: #555;
             min-width: 18px;
             text-align: center;
-            -webkit-tap-highlight-color: transparent;
+           -webkit-tap-highlight-color: transparent;
         }
         body.dark-mode .menu-icon-text {
             color: #bbb;
@@ -747,7 +755,7 @@
             color: #333;
             cursor: pointer;
             transition: color 0.3s;
-            -webkit-tap-highlight-color: transparent;
+          -webkit-tap-highlight-color: transparent;
         }
         body.dark-mode .settings-menu label {
             color: #e0e0e0;
@@ -1040,102 +1048,103 @@
             justify-content: center;
             align-items: center;
         }
-        .loading-text-logo {
-            font-family: Georgia, 'Times New Roman', Times, serif;
-            font-size: 22px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            letter-spacing: 0.2px;
-            animation: logoFloatPulse 2.4s ease-in-out infinite;
-        }
+  .loading-text-logo {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.2px;
+    animation: logoFloatPulse 2.4s ease-in-out infinite;
+}
 
-        .loading-text-logo .lt-badge {
-            position: relative;
-            overflow: hidden;
-            background-color: #800000;
-            color: #ffffff;
-            font-weight: 500;
-            padding: 3px 13px 4px 13px;
-            border-radius: 14px 0 14px 0;
-            line-height: 1.15;
-            display: inline-block;
-            box-shadow: 0 3px 10px rgba(128, 0, 0, 0.22);
-            animation: badgeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+.loading-text-logo .lt-badge {
+    position: relative;
+    overflow: hidden;
+    background-color: #800000;
+    color: #ffffff;
+    font-weight: 500;
+    padding: 3px 13px 4px 13px;
+    border-radius: 14px 0 14px 0;
+    line-height: 1.15;
+    display: inline-block;
+    box-shadow: 0 3px 10px rgba(128, 0, 0, 0.22);
+    animation: badgeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 
-        .loading-text-logo .lt-badge::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 75%;
-            height: 100%;
-            background: linear-gradient(
-                110deg,
-                transparent 0%,
-                rgba(255, 255, 255, 0.38) 50%,
-                transparent 100%
-            );
-            animation: badgeShimmer 2s ease-in-out infinite;
-        }
+/* बैज के ऊपर से गुज़रने वाली हल्की सफ़ेद चमक (Shimmer) */
+.loading-text-logo .lt-badge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.38) 50%,
+        transparent 100%
+    );
+    animation: badgeShimmer 2s ease-in-out infinite;
+}
 
-        .loading-text-logo .lt-plain {
-            color: #800000;
-            font-weight: 400;
-            line-height: 1.15;
-            display: inline-block;
-            animation: textSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+.loading-text-logo .lt-plain {
+    color: #800000;
+    font-weight: 400;
+    line-height: 1.15;
+    display: inline-block;
+    animation: textSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 
-        body.dark-mode .loading-text-logo .lt-plain {
-            color: #f1f5f9;
-        }
+body.dark-mode .loading-text-logo .lt-plain {
+    color: #f1f5f9;
+}
 
-        body.dark-mode .loading-text-logo .lt-badge {
-            box-shadow: 0 3px 12px rgba(255, 120, 120, 0.25);
-        }
+body.dark-mode .loading-text-logo .lt-badge {
+    box-shadow: 0 3px 12px rgba(255, 120, 120, 0.25);
+}
 
-        @keyframes badgeSlideIn {
-            0% {
-                opacity: 0;
-                transform: translateX(-14px) scale(0.95);
-            }
-            100% {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-            }
-        }
+@keyframes badgeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-14px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
 
-        @keyframes textSlideIn {
-            0% {
-                opacity: 0;
-                transform: translateX(14px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
+@keyframes textSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 
-        @keyframes badgeShimmer {
-            0% {
-                left: -120%;
-            }
-            55%, 100% {
-                left: 140%;
-            }
-        }
+@keyframes badgeShimmer {
+    0% {
+        left: -120%;
+    }
+    55%, 100% {
+        left: 140%;
+    }
+}
 
-        @keyframes logoFloatPulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.04);
-            }
-        }
-        #errorMessage {
+@keyframes logoFloatPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+}
+     #errorMessage {
             position: fixed;
             bottom: 20px;
             left: 50%;
@@ -1158,40 +1167,40 @@
             color: #bbb;
         }
         #couplets {
-            display: none;
-            overflow-x: auto;
-            gap: 12px;
-            margin: 0 20px 10px;
-            padding: 0;
-            font-size: 14px;
-            color: #333;
-            scrollbar-width: thin;
-            box-sizing: border-box;
-        }
-        body.dark-mode #couplets {
-            color: #e0e0e0;
-        }
-        .couplet-item {
-            flex: 0 0 100%;
-            width: 100%;
-            padding: 10px 10px 10px 15px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            background: #e6f0fa;
-            white-space: normal;
-            box-sizing: border-box;
-            overflow-x: auto;
-            transition: background-color 0.3s, border-color 0.3s;
-        }
-        .couplet-item:not(:only-child) {
-            flex: 0 0 calc(100% - 32px);
-            width: calc(100% - 32px);
-        }
-        body.dark-mode .couplet-item {
-            border-color: #555;
-            background: #333;
-            color: #e0e0e0;
-        }
+    display: none;
+    overflow-x: auto;
+    gap: 12px;
+    margin: 0 20px 10px;
+    padding: 0;
+    font-size: 14px;
+    color: #333;
+    scrollbar-width: thin;
+    box-sizing: border-box;
+}
+body.dark-mode #couplets {
+    color: #e0e0e0;
+}
+.couplet-item {
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 10px 10px 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #e6f0fa;
+    white-space: normal;
+    box-sizing: border-box;
+    overflow-x: auto;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.couplet-item:not(:only-child) {
+    flex: 0 0 calc(100% - 32px);
+    width: calc(100% - 32px);
+}
+body.dark-mode .couplet-item {
+    border-color: #555;
+    background: #333;
+    color: #e0e0e0;
+}
         .couplet-text {
             white-space: pre-wrap;
             font-style: normal;
@@ -1345,35 +1354,35 @@
             object-fit: cover;
             cursor: pointer;
         }
-        .clear-icon {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background-color: #9aa0a6;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 0;
-            outline: none;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            box-sizing: border-box;
-            transition: background-color 0.15s ease;
-        }
+              .clear-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #9aa0a6;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease;
+}
 
-        .clear-icon:hover, .clear-icon:active {
-            background-color: #7b8188;
-        }
+.clear-icon:hover, .clear-icon:active {
+    background-color: #7b8188;
+}
 
-        body.dark-mode .clear-icon {
-            background-color: #555555;
-        }
-        .idiom-item {
+body.dark-mode .clear-icon {
+    background-color: #555555;
+}
+         .idiom-item {
             margin-bottom: 10px;
         }
         .idiom-word {
@@ -1664,34 +1673,36 @@
             border-radius: 12px;
             border: 1px solid #c8e6c9;
         }
-        .lang-toggle-btn {
-            background: #800000;
-            color: #ffffff;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            min-width: 32px;
-            height: 30px;
-            padding: 0 6px;
-            margin: 2px 6px 2px 2px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            transition: background 0.2s, transform 0.1s;
-        }
-        .lang-toggle-btn:active {
-            transform: scale(0.95);
-        }
-        body.dark-mode .lang-toggle-btn {
-            background: #444;
+
+.lang-toggle-btn {
+    background: #800000;
+    color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    min-width: 32px;
+    height: 30px;
+    padding: 0 6px;
+    margin: 2px 6px 2px 2px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s, transform 0.1s;
+}
+.lang-toggle-btn:active {
+    transform: scale(0.95);
+}
+body.dark-mode .lang-toggle-btn {
+    background: #444;
             border-color: #666;
             color: #e0e0e0;
-        }
+
+}
         .main-word-title {
             font-size: 20px;
             font-weight: 700;
@@ -1703,35 +1714,41 @@
         body.dark-mode .main-word-title {
             color: #f1f5f9;
         }
-        .word-divider {
-            border: none;
-            height: 1px;
-            background-color: #e2e8f0;
-            margin: 12px 20px 14px;
-            display: none;
-        }
-        body.dark-mode .word-divider {
-            background-color: #334155;
-        }
-        @media (max-width: 768px) {
-            #lettersWrapper::-webkit-scrollbar {
-                display: none;
-            }
-            #lettersWrapper {
-                -ms-overflow-style: none;
-                scrollbar-width: none;
-            }
-        }
+/* मुख्य शब्द और व्याकरण के नीचे की सॉफ्ट डिवाइडर लाइन */
+.word-divider {
+    border: none;
+    height: 1px;
+    background-color: #e2e8f0;        /* हल्का और आधुनिक ग्रे शेड */
+    margin: 12px 20px 14px;           /* ऊपर-नीचे बराबर गैप */
+    display: none;                    /* सर्च होने पर ही दिखेगी */
+}
+
+/* डार्क मोड सपोर्ट */
+body.dark-mode .word-divider {
+    background-color: #334155;
+}
+/* केवल मोबाइल स्क्रीन (768px से छोटी) पर स्क्रॉल लाइन छिपेगी */
+@media (max-width: 768px) {
+    #lettersWrapper::-webkit-scrollbar {
+        display: none;
+    }
+    #lettersWrapper {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+
     </style>
 </head>
 <body>
     <div id="loadingIndicator" data-nosnippet>
-        <div class="loading-wrapper">
-            <div class="loading-text-logo">
-                <span class="lt-badge">Mewati</span> <span class="lt-plain">Dictionary</span>
-            </div>
+    <div class="loading-wrapper">
+        <div class="loading-text-logo">
+            <span class="lt-badge">Mewati</span> <span class="lt-plain">Dictionary</span>
         </div>
     </div>
+</div>
     <div id="errorMessage" data-nosnippet></div>
     <div class="search-container" data-nosnippet>
         <span class="logo-container">
@@ -1741,11 +1758,12 @@
             <span class="search-icon material-symbols-outlined">search</span>
             <input type="text" id="wordInput" placeholder="शब्दार्थ खोजिए" oninput="debouncedSuggestions(); toggleClearIcon();" autocomplete="off">
             <span class="clear-icon" id="clearSearch" onclick="clearSearch()">
-                <svg viewBox="0 0 24 24" width="10" height="10" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: block;">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </span>
+    <svg viewBox="0 0 24 24" width="10" height="10" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: block;">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</span>
+
         </div>
         <span class="settings-icon material-symbols-outlined" onclick="toggleSettingsMenu()">menu</span>
         <div class="settings-menu" id="settingsMenu">
@@ -1831,17 +1849,17 @@
         </div>
     </div>
     
-    <!-- लेटर बार और एक्शन बटन कंटेनर -->
+       <!-- लेटर बार और एक्शन बटन कंटेनर -->
     <div id="letterFilter" data-nosnippet>
         <button id="letterLangToggleBtn" class="lang-toggle-btn" onclick="toggleLetterLanguage()" title="भाषा बदलें (हिन्दी / मेवाती)">हिं</button>
         <div id="lettersWrapper"></div>
-    </div>
+            </div>
 
     <div id="stickyWordContainer">
-        <div id="stickyWordStrip" style="padding-right: 95px; box-sizing: border-box;">
-            <span id="stickyWordText" style="display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;"></span>
-        </div>
+    <div id="stickyWordStrip" style="padding-right: 95px; box-sizing: border-box;">
+        <span id="stickyWordText" style="display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;"></span>
     </div>
+</div>
 
     <div class="content-container">
         <div id="adminFeedbackBlock" data-nosnippet style="display: none; margin: 10px 20px;">
@@ -1885,19 +1903,19 @@
         </div>
         <ul id="suggestions"></ul>
         <div class="word-header-row" style="display: flex; align-items: center; justify-content: space-between; margin: 10px 20px 4px;">
-            <h1 id="mainWordTitle" class="main-word-title" style="margin: 0; line-height: 1.2; padding-right: 85px; word-wrap: break-word;"></h1>
+    <h1 id="mainWordTitle" class="main-word-title" style="margin: 0; line-height: 1.2; padding-right: 85px; word-wrap: break-word;"></h1>
 
-            <div id="filterActionButtons" style="position: fixed; top: 105px; right: 20px; z-index: 998; display: none; align-items: center; gap: 8px;">
-                <button class="action-bar-btn" id="filterAudioBtn" title="उच्चारण सुनें">
-                    <span class="material-symbols-outlined">volume_up</span>
-                </button>
-                <button class="action-bar-btn" id="filterShareBtn" title="शेयर करें">
-                    <span class="material-symbols-outlined">share</span>
-                </button>
-            </div>
-        </div>
+<div id="filterActionButtons" style="position: fixed; top: 105px; right: 20px; z-index: 998; display: none; align-items: center; gap: 8px;">
+        <button class="action-bar-btn" id="filterAudioBtn" title="उच्चारण सुनें">
+            <span class="material-symbols-outlined">volume_up</span>
+        </button>
+        <button class="action-bar-btn" id="filterShareBtn" title="शेयर करें">
+            <span class="material-symbols-outlined">share</span>
+        </button>
+    </div>
+</div>
 
-        <p id="wordType"></p>
+                <p id="wordType"></p>
         <p id="oppositeGenderLine"></p>
         <p id="subjectLine"></p>
         <p id="pluralLine"></p>
@@ -1908,7 +1926,7 @@
         <p id="example"></p>
         <p id="imageLabel"></p>
         
-        <!-- एडमिन इमेज अपलोड / डिलीट ब्लॉक -->
+               <!-- एडमिन इमेज अपलोड / डिलीट ब्लॉक -->
         <div id="adminImageControlBlock" data-nosnippet>
             <input type="file" id="adminImageFileInput" accept="image/*" style="display: none;" onchange="handleAdminImageSelect(event)">
             <button id="adminAddImageBtn" class="admin-img-action-btn" onclick="document.getElementById('adminImageFileInput').click()">
@@ -1951,8 +1969,8 @@
             <div id="rhymePatterns"></div>
             <div id="rhymes"></div>
         </div>
-        <p id="coupletLabel"></p>
-        <div id="couplets"></div>
+       <p id="coupletLabel"></p>
+<div id="couplets"></div>
         <p id="idiomLabel"></p>
         <div class="idiom-block" id="idiomBlock">
             <div id="idioms"></div>
@@ -1966,8 +1984,7 @@
             <div id="related"></div>
         </div>
     </div>
-    <footer data-nosnippet style="margin-top: auto; width: 100%; text-align: center; font-size: 12px; color: #777; padding: 16px 12px 20px; box-sizing: border-box;">
-        © 2026 Mewati Dictionary
+<footer data-nosnippet style="margin-top: auto; width: 100%; text-align: center; font-size: 12px; color: #777; padding: 16px 12px 20px; box-sizing: border-box;">        © 2026 Mewati Dictionary
     </footer>
     <div id="feedbackModal" data-nosnippet>
         <h3>अपना सुझाव दें</h3>
@@ -2023,21 +2040,23 @@
         let currentEntryRef = null;
         let tempBase64Image = "";
         const CURRENT_DATA_VERSION = "v2.0";
-        let currentLetterLanguage = "hindi";
+let currentLetterLanguage = "hindi"; // डिफ़ॉल्ट 'hindi' (हिं) रहेगा
 
-        function toggleLetterLanguage() {
-            currentLetterLanguage = (currentLetterLanguage === "hindi") ? "mewati" : "hindi";
-            
-            const btn = document.getElementById("letterLangToggleBtn");
-            if (btn) {
-                btn.textContent = (currentLetterLanguage === "hindi") ? "हिं" : "मे";
-                btn.title = (currentLetterLanguage === "hindi") ? "हिंदी मुख्य शब्द (क्लिक करके मेवाती चुनें)" : "मेवाती मुख्य शब्द (क्लिक करके हिंदी चुनें)";
-            }
-            
-            if (activeLetter) {
-                showSuggestions();
-            }
-        }
+function toggleLetterLanguage() {
+    currentLetterLanguage = (currentLetterLanguage === "hindi") ? "mewati" : "hindi";
+    
+    const btn = document.getElementById("letterLangToggleBtn");
+    if (btn) {
+        btn.textContent = (currentLetterLanguage === "hindi") ? "हिं" : "मे";
+        btn.title = (currentLetterLanguage === "hindi") ? "हिंदी मुख्य शब्द (क्लिक करके मेवाती चुनें)" : "मेवाती मुख्य शब्द (क्लिक करके हिंदी चुनें)";
+    }
+    
+    // यदि कोई अक्षर पहले से चुना हुआ है, तो तुरंत लिस्ट रिफ्रेश करें
+    if (activeLetter) {
+        showSuggestions();
+    }
+}
+
 
         function escapeHTML(str) {
             if (!str || typeof str !== 'string') return "";
@@ -2106,8 +2125,9 @@
             }
         }
         const trie = new Trie();
-        function devanagariToRomanAuto(text) {
+                            function devanagariToRomanAuto(text) {
             if (!text) return "";
+            // कोष्ठक के अंदर की अतिरिक्त जानकारी हटाएं और NFC नॉर्मलाइज करें
             text = text.replace(/\(.*?\)/g, '').normalize('NFC').trim();
             const cons = {
                 'क':'k','क़':'q','ख':'kh','ख़':'kh','ग':'g','ग़':'gh','घ':'gh','ङ':'ng',
@@ -2130,7 +2150,7 @@
             const chars = Array.from(text);
             for (let i = 0; i < chars.length; i++) {
                 const c = chars[i];
-                if (c === '़') continue;
+                if (c === '़') continue; // यदि कोई अलग से नुक़्ता चिह्न बच जाए तो अनदेखा करें
 
                 let next = chars[i + 1];
                 if (next === '़') {
@@ -2158,7 +2178,7 @@
             }
             return res.toLowerCase();
         }
-        function normalizeSmartText(str) {
+                     function normalizeSmartText(str) {
             if (!str) return "";
             let s = str.replace(/\(.*?\)/g, '').normalize('NFC').toLowerCase().trim();
             s = s.replace(/क़/g, 'क').replace(/ख़/g, 'ख').replace(/ग़/g, 'ग')
@@ -2206,7 +2226,7 @@
             return prevRow[lenB];
         }
 
-        function performSmartSearch(rawQuery) {
+              function performSmartSearch(rawQuery) {
             const q = rawQuery.toLowerCase().trim();
             if (!q) return [];
             const isRomanQuery = /^[a-z0-9\s\-]+$/.test(q);
@@ -2220,30 +2240,37 @@
                 const w = item.lower;
                 const wNorm = item.norm;
 
+                // यदि यूज़र देवनागरी में लिख रहा है, तो रोमन इंडेक्स को न मिलाएं (और इसके विपरीत)
                 const isItemRoman = /^[a-z0-9\s\-]+$/.test(w);
                 if (!isRomanQuery && isItemRoman) continue;
                 if (isRomanQuery && !isItemRoman && item.type !== "english") continue;
 
                 let score = 0;
 
+                // 1. 100% बिल्कुल सटीक शब्द
                 if (w === q) {
                     score = 1000;
                 }
+                // 2. मात्रा या नुक़्ता के बदलाव के साथ सटीक मिलान (जैसे: गुदड़ी -> गूदड़ी, कीताब -> किताब)
                 else if (wNorm === qNorm && qNorm.length >= 2) {
                     score = 940;
                 }
+                // 3. शुरुआत से मिलान (Prefix Match: जैसे 'कित' -> 'किताब')
                 else if (w.startsWith(q)) {
                     score = 860 - Math.min(50, (w.length - q.length) * 4);
                 }
+                // 4. मात्रा सुधार के साथ शुरुआत से मिलान (जैसे: 'गुद' -> 'गूदड़ी')
                 else if (qNorm.length >= 2 && wNorm.startsWith(qNorm)) {
                     score = 820 - Math.min(50, (wNorm.length - qNorm.length) * 4);
                 }
+                // 5. यूज़र ने बड़ा शब्द लिखा हो और शब्द उसके अंदर हो (कम से कम 3 अक्षर और 60% लंबाई का मिलान ज़रूरी)
                 else if (w.length >= 3 && q.includes(w) && (w.length / q.length) >= 0.6) {
                     score = 760 - Math.min(40, (q.length - w.length) * 5);
                 }
                 else if (wNorm.length >= 3 && qNorm.includes(wNorm) && (wNorm.length / qNorm.length) >= 0.6) {
                     score = 730 - Math.min(40, (qNorm.length - wNorm.length) * 5);
                 }
+                // 6. बहु-शब्द मिलान (जैसे: 'किताबी किताब' में 'किताब')
                 else if (qTokens.length > 1) {
                     for (let tIdx = 0; tIdx < qTokens.length; tIdx++) {
                         if (w === qTokens[tIdx] || wNorm === qNormTokens[tIdx]) {
@@ -2253,10 +2280,12 @@
                         }
                     }
                 }
+                // 7. शब्द के बीच में मिलान (कम से कम 3 अक्षर)
                 else if (q.length >= 3 && w.includes(q)) {
                     score = 640 - Math.min(30, w.indexOf(q) * 3);
                 }
 
+                // 8. गलत अक्षर टाइप करने पर फ़ज़ी मिलान (Typo Tolerance)
                 if (score === 0 && qNorm.length >= 3 && wNorm.length >= 3) {
                     const dist = computeLevenshtein(qNorm, wNorm);
                     const maxLen = Math.max(qNorm.length, wNorm.length);
@@ -2297,7 +2326,7 @@
             if (cachedData) {
                 try {
                     const rows = JSON.parse(cachedData);
-                    if (Array.isArray(rows)) {
+                                        if (Array.isArray(rows)) {
                         processRows(rows);
                         initializeLetterFilter();
                         initializeTrie();
@@ -2308,7 +2337,7 @@
                         fetchFreshData();
                         return dictionary;
                     }
-                    localStorage.removeItem("mewati_dictionary_cache");
+                   localStorage.removeItem("mewati_dictionary_cache");
                 } catch (e) {
                     localStorage.removeItem("mewati_dictionary_cache");
                 }
@@ -2391,7 +2420,7 @@
                 });
             });
         }
-        function initializeTrie() {
+              function initializeTrie() {
             trie.root = new TrieNode();
             smartSearchIndex = [];
 
@@ -2409,6 +2438,7 @@
             };
 
             dictionary.forEach((entry, index) => {
+                // 1. हिंदी शब्द व उनका ऑटो-रोमन
                 const word = entry.hindiWord;
                 const hindiWords = word
                     .split(/;\s*/)
@@ -2423,6 +2453,7 @@
                     }
                 });
 
+                // 2. मेवाती शब्द व उनका ऑटो-रोमन
                 const meanings = entry.meaning.split(/,\s*/).map(m => m.trim());
                 meanings.forEach(meaning => {
                     if (meaning) {
@@ -2433,6 +2464,7 @@
                     }
                 });
 
+                // 3. विषय टैग (#Tags)
                 entry.subject.forEach(tag => {
                     if (tag) {
                         trie.insert(tag, "tag", index);
@@ -2440,6 +2472,7 @@
                     }
                 });
 
+                // 4. अंग्रेज़ी अर्थ
                 if (entry.english) {
                     const engParts = entry.english.split(/[;]\s*/).map(e => e.trim()).filter(e => e);
                     engParts.forEach(eng => {
@@ -2450,6 +2483,7 @@
                     });
                 }
 
+                // 5. कॉलम W (mewatiTranslit2) को मुख्य रोमन कीवर्ड के रूप में जोड़ना
                 if (entry.mewatiTranslit2 && Array.isArray(entry.mewatiTranslit2)) {
                     entry.mewatiTranslit2.forEach((translit2, tIdx) => {
                         if (translit2) {
@@ -2461,7 +2495,7 @@
                 }
             }); 
         }
-        function escapeString(str) {
+         function escapeString(str) {
             if (!str || typeof str !== 'string') return "";
             return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         }
@@ -2469,7 +2503,7 @@
             if (!string || typeof string !== 'string') return "";
             return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         }
-        function initializeLetterFilter() {
+                function initializeLetterFilter() {
             const lettersWrapper = document.getElementById("lettersWrapper");
             lettersWrapper.innerHTML = "";
             letters.forEach(letter => {
@@ -2774,8 +2808,9 @@
                         });
                     });
                 }
-            } else if (activeLetter && !input) {
+                       } else if (activeLetter && !input) {
                 matches = trie.searchByLetter(activeLetter);
+                // केवल वही शब्द लें जो चुने गए अक्षर से शुरू हों और चुनी गई भाषा (हि या मे) के हों
                 matches = matches.filter(match => {
                     const startsWithActive = match.word.startsWith(activeLetter);
                     if (!startsWithActive) return false;
@@ -2788,7 +2823,9 @@
                     return true;
                 });
                 matches.sort(compareHindiWords);
-            } else if (input) {
+            
+
+                       } else if (input) {
                 activeLetter = null;
                 document.querySelectorAll(".letter-btn").forEach(btn => btn.classList.remove("active"));
                 matches = performSmartSearch(input);
@@ -2981,7 +3018,7 @@
             }
         }
 
-        // एडमिन इमेज क्रॉप, वॉटरमार्क और <40KB ऑप्टिमाइज़र
+              // एडमिन इमेज क्रॉप, वॉटरमार्क और <40KB ऑप्टिमाइज़र
         let adminLoadedImg = null;
         let adminWmStyle = "default";
 
@@ -3163,7 +3200,7 @@
                 reader.readAsDataURL(bestBlob);
             }
         }
-
+ 
         function showResult(input) {
             clearResults();
             let searchData = {};
@@ -3240,11 +3277,11 @@
                     window.history.pushState({ word: cleanInput }, '', newUrl);
                 }
             }
-            let wordType = "", oppositeGenderLine = "", subjectLine = "", pluralLine = "", result = "", englishMeaning = "", exampleLabel = "", exampleText = "",
-                imageLabel = "", imageHtml = "",
+                      let wordType = "", oppositeGenderLine = "", subjectLine = "", pluralLine = "", result = "", englishMeaning = "", exampleLabel = "", exampleText = "",
+                 imageLabel = "", imageHtml = "",
                 synonymLabel = "", synonymText = "", oppositeLabel = "", oppositeText = "", 
                 relatedLabel = "", relatedText = "", rhymeLabel = "";
-            const selectedMainHindi = [];
+                         const selectedMainHindi = [];
             const primaryHindiWords = [];
             const secondaryHindiWords = [];
 
@@ -3274,11 +3311,11 @@
                 ...primaryHindiWords,
                 ...secondaryHindiWords
             ];
-            if (searchData.type === "hindi" && data) {
+          if (searchData.type === "hindi" && data) {
                 const d = data;
                 wordType = d.type ? (d.gender ? `${d.type}, ${d.gender}` : d.type) : (d.gender || "");
                 const meanings = d.meaning.split(/\s*,\s*/);
-                const mewatiItems = meanings.map(m => {
+                               const mewatiItems = meanings.map(m => {
                     const safeM = escapeString(m);
                     return `<div><span class="res-bullet">◦</span><a href="#" class="meaning-link" onclick="showDuplicateSuggestions('${safeM}', 'mewati');return false">${escapeHTML(m)}</a></div>`;
                 }).join("");
@@ -3297,11 +3334,11 @@
                     }).join(", ");
                     englishMeaning = `<div class="result-heading">English meaning:</div><div class="result-box"><div><span class="res-bullet">◦</span>${engLinks}</div></div>`;
                 }
-            } else if (searchData.type === "mewati" && data) {
+              } else if (searchData.type === "mewati" && data) {
                 const d = data;
                 const meanings = d.meaning.split(/\s*,\s*/);
                 const meaningIndex = meanings.indexOf(cleanInput);
-                if (d.oppositeGender && d.oppositeGender.length) {
+                               if (d.oppositeGender && d.oppositeGender.length) {
                     const oppGenderWord = d.oppositeGender[meaningIndex] || d.oppositeGender[0];
                     if (oppGenderWord) {
                         const safeOpp = escapeString(oppGenderWord);
@@ -3350,7 +3387,7 @@
                             return `<a href="#" class="meaning-link" onclick="handleExactWordClick('${safePart}');return false">${escapeHTML(part)}</a>`;
                         }
                     }).join(", ");
-                    return `<div><span class="res-bullet">◦</span>${linksForThisEntry}</div>`;
+                                        return `<div><span class="res-bullet">◦</span>${linksForThisEntry}</div>`;
                 }).join("");
                 result = `<div class="result-heading"><span class="highlight-word" id="mainMewatiWord">${escapeHTML(cleanInput)}</span> के हिंदी अर्थ:</div><div class="result-box">${hindiWordsList}</div>`;
                 const seenEnglishRows = new Set();
@@ -3383,10 +3420,10 @@
                     ? d.mewatiTranslit2[0]
                     : cleanInput;
                 englishMeaning = `<div class="result-heading">English meaning of <span class="highlight-word">${escapeHTML(translitFromW)}</span>:</div><div class="result-box">${englishMeanings}</div>`;
-                if (d.example) {
-                    exampleLabel = "उदाहरण:";
-                    const rawExample = d.example.split("।")[meaningIndex]?.trim() || d.example.split("।")[0]?.trim() || "";
-                    exampleText = escapeHTML(rawExample ? rawExample + "।" : "");
+              if (d.example) {
+    exampleLabel = "उदाहरण:";
+    const rawExample = d.example.split("।")[meaningIndex]?.trim() || d.example.split("।")[0]?.trim() || "";
+    exampleText = escapeHTML(rawExample ? rawExample + "।" : "");
                     const wordsToHighlight = cleanInput.split(" ");
                     wordsToHighlight.forEach(word => {
                         if (!word) return;
@@ -3483,7 +3520,7 @@
                             return `<a href="#" class="meaning-link" onclick="handleExactWordClick('${safePart}');return false">${escapeHTML(part)}</a>`;
                         }
                     }).join(", ");
-                    validHindiBullets.push(`<div><span class="res-bullet">◦</span>${linksInSameRow}</div>`);
+                                         validHindiBullets.push(`<div><span class="res-bullet">◦</span>${linksInSameRow}</div>`);
                 });
                 const hindiBullets = validHindiBullets.join("");
                 const meanings = d.meaning ? d.meaning.split(/\s*,\s*/).map(m => m.trim()).filter(m => m.length > 0) : [];
@@ -3498,7 +3535,7 @@
                     <div class="result-heading">मेवाती अर्थ:</div>
                     <div class="result-box">${mewatiBullets}</div>
                 `;
-            } else if (searchData.type === "translit" && data) {
+           } else if (searchData.type === "translit" && data) {
                 const d = data;
                 const meanings = d.meaning.split(/\s*,\s*/);
                 const translitIndex = d.mewatiTranslit.indexOf(cleanInput);
@@ -3529,7 +3566,7 @@
                         });
                     }
                 });
-                const englishMeanings = [...uniqueEnglishSet].map(eng => {
+                       const englishMeanings = [...uniqueEnglishSet].map(eng => {
                     const safeDisplayEng = escapeString(eng);
                     return `<div><span class="res-bullet">◦</span><a href="#" class="english-word" onclick="showResult('${safeDisplayEng}');return false;">${escapeHTML(eng)}</a></div>`;
                 }).join("");
@@ -3540,10 +3577,10 @@
                     ? d.mewatiTranslit2[0]
                     : cleanInput;
                 englishMeaning = `<div class="result-heading">English meaning of <span class="highlight-word">${escapeHTML(translitFromW)}</span>:</div><div class="result-box">${englishMeanings}</div>`;
-                if (d.example) {
-                    exampleLabel = "उदाहरण:";
-                    const rawExample = d.example.split("।")[translitIndex]?.trim() || d.example.split("।")[0]?.trim() || "";
-                    exampleText = escapeHTML(rawExample ? rawExample + "।" : "");
+        if (d.example) {
+    exampleLabel = "उदाहरण:";
+    const rawExample = d.example.split("।")[translitIndex]?.trim() || d.example.split("।")[0]?.trim() || "";
+    exampleText = escapeHTML(rawExample ? rawExample + "।" : "");
                     const wordsToHighlight = mewatiMeaning.split(" ");
                     wordsToHighlight.forEach(word => {
                         if (!word) return;
@@ -3579,20 +3616,20 @@
             }
             if (cleanInput) {
                 document.getElementById("stickyWordText").textContent = cleanInput;
-                document.getElementById("lettersWrapper").style.display = "flex";
+               document.getElementById("lettersWrapper").style.display = "flex";
                 const mainTitle = document.getElementById("mainWordTitle");
                 if (mainTitle) {
                     mainTitle.textContent = cleanInput;
                     mainTitle.style.display = "block";
                 }
-                const dividerEl = document.getElementById("wordHeaderDivider");
+const dividerEl = document.getElementById("wordHeaderDivider");
                 if (dividerEl) dividerEl.style.display = "block";
 
-                const langBtn = document.getElementById("letterLangToggleBtn");
-                if (langBtn) langBtn.style.display = "inline-flex";
+const langBtn = document.getElementById("letterLangToggleBtn");
+if (langBtn) langBtn.style.display = "inline-flex";
 
-                const actionButtons = document.getElementById("filterActionButtons");
-                actionButtons.style.display = "flex"; 
+const actionButtons = document.getElementById("filterActionButtons");
+actionButtons.style.display = "flex"; 
 
                 const filterShareBtn = document.getElementById("filterShareBtn");
                 if (filterShareBtn) {
@@ -3692,7 +3729,7 @@
                         return `<button class="related-btn" onclick="handleExactWordClick('${safeW}'); return false;">${escapeHTML(w)}</button>`;
                     }).join(" ");
 
-                    if (window.currentRelatedLimit < window.currentRelatedList.length) {
+                                        if (window.currentRelatedLimit < window.currentRelatedList.length) {
                         html += `<div style="margin-top: 10px; text-align: center;">
                             <button onclick="window.currentRelatedLimit += 20; window.renderMoreRelated();" 
                                 style="background: #f4f6f9; color: #800000; border: 1px solid #e2e8f0; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); transition: all 0.2s ease;">
@@ -3700,7 +3737,7 @@
                             </button>
                         </div>`;
                     }
-                    relatedContainer.innerHTML = html;
+                   relatedContainer.innerHTML = html;
                 };
 
                 document.getElementById("relatedBlock").style.display = "block";
@@ -3810,13 +3847,13 @@
             }
             document.getElementById("proverbLabel").innerHTML = proverbLabelText;
             document.getElementById("proverbs").innerHTML = proverbHtml;
-            document.getElementById("wordType").textContent = wordType;
+                     document.getElementById("wordType").textContent = wordType;
             document.getElementById("wordType").style.display = wordType ? "block" : "none";
             document.getElementById("oppositeGenderLine").innerHTML = oppositeGenderLine;
             document.getElementById("oppositeGenderLine").style.display = oppositeGenderLine ? "block" : "none";
             document.getElementById("subjectLine").innerHTML = subjectLine;
             document.getElementById("subjectLine").style.display = subjectLine ? "block" : "none";
-            if (pluralLine) {
+              if (pluralLine) {
                 document.getElementById("pluralLine").innerHTML = pluralLine;
                 document.getElementById("pluralLine").style.display = "block";
             }
@@ -3992,22 +4029,22 @@
             }
         }
         function makeMewatiWordsClickable(text) {
-            const lines = text.split('।').map(line => line.trim()).filter(line => line);
-            return lines.map(line => {
-                const words = line.split(/(\s+)/).map(word => {
-                    if (/^\s+$/.test(word)) return word;
+    const lines = text.split('।').map(line => line.trim()).filter(line => line);
+    return lines.map(line => {
+        const words = line.split(/(\s+)/).map(word => {
+            if (/^\s+$/.test(word)) return word; // शीट के सारे स्पेस हुबहू बच जाएँगे
 
-                    let cleanWord = word.replace(/[^\u0900-\u097F]/g, '');
-                    if (allMewatiWords && allMewatiWords.has(cleanWord)) {
-                        const safeWord = escapeString(cleanWord);
-                        return `<a href="#" class="clickable-word" onclick="showResult('${safeWord}'); return false;">${escapeHTML(word)}</a>`;
-                    } else {
-                        return escapeHTML(word);
-                    }
-                }).join('');
-                return `<div class="couplet-line">${words}</div>`;
-            }).join('');
-        }
+            let cleanWord = word.replace(/[^\u0900-\u097F]/g, '');
+            if (allMewatiWords && allMewatiWords.has(cleanWord)) {
+                const safeWord = escapeString(cleanWord);
+                return `<a href="#" class="clickable-word" onclick="showResult('${safeWord}'); return false;">${escapeHTML(word)}</a>`;
+            } else {
+                return escapeHTML(word);
+            }
+        }).join('');
+        return `<div class="couplet-line">${words}</div>`;
+    }).join('');
+}
         function clearResults() {
             currentSearchType = "";
             document.getElementById("pluralLine").style.display = "none";
@@ -4019,8 +4056,8 @@
                 mainTitle.textContent = "";
                 mainTitle.style.display = "none";
             }
-            const dividerEl = document.getElementById("wordHeaderDivider");
-            if (dividerEl) dividerEl.style.display = "none";
+const dividerEl = document.getElementById("wordHeaderDivider");
+if (dividerEl) dividerEl.style.display = "none";
 
             const stickyStrip = document.getElementById("stickyWordStrip");
             stickyStrip.classList.remove("visible");
@@ -4029,13 +4066,14 @@
 
             document.getElementById("lettersWrapper").style.display = "flex";
             document.getElementById("filterActionButtons").style.display = "none";
-            const langBtn = document.getElementById("letterLangToggleBtn");
-            if (langBtn) langBtn.style.display = "inline-flex";
+const langBtn = document.getElementById("letterLangToggleBtn");
+if (langBtn) langBtn.style.display = "inline-flex";
 
             document.getElementById("adminImageControlBlock").style.display = "none";
             const previewBox = document.getElementById("adminImagePreviewBox");
             if (previewBox) previewBox.style.display = "none";
             adminLoadedImg = null;
+
             document.getElementById("adminDeleteImageBtn").style.display = "none";
 
             document.querySelectorAll("#wordType, #subjectLine, #result, #englishMeaning, #plural, #exampleLabel, #example, #imageLabel, #imageContainer, #synonymLabel, #synonyms, #oppositeLabel, #opposite, #rhymeLabel, #rhymePatterns, #rhymes, #relatedLabel, #related, #coupletLabel, #couplets, #idiomLabel, #idioms, #proverbLabel, #proverbs")
@@ -4048,16 +4086,18 @@
                 document.getElementById("wordOfTheDay").style.display = "block";
             }
         }
-        window.addEventListener("scroll", function() {
+                window.addEventListener("scroll", function() {
             if (!currentSearchType) {
                 document.getElementById("stickyWordStrip").classList.remove("visible");
                 return;
             }
+            // अब यह नए बड़े शब्द को ट्रैक करेगा
             const mainWordEl = document.getElementById("mainWordTitle");
             const stickyStrip = document.getElementById("stickyWordStrip");
 
             if (mainWordEl && mainWordEl.style.display !== "none") {
                 const rect = mainWordEl.getBoundingClientRect();
+                // जैसे ही बड़े शब्द का निचला हिस्सा (bottom) ऊपर लेटर पट्टी (100px) के पीछे छुपेगा
                 if (rect.bottom <= 138) {
                     stickyStrip.classList.add("visible");
                 } else {
@@ -4270,6 +4310,7 @@
                       document.getElementById("adminImageSelectedName").style.display = "none";
                       document.getElementById("adminImageSaveBtn").style.display = "none";
                       document.getElementById("adminImagePreviewBox").style.display = "none";
+
                       document.getElementById("adminImageFileInput").value = "";
                       tempBase64Image = "";
                   }
@@ -4565,3 +4606,5 @@
     </script>
 </body>
 </html>
+
+
