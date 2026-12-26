@@ -1810,6 +1810,21 @@ body.dark-mode .lang-toggle-btn {
             color: #e0e0e0;
 
 }
+        @keyframes langBtnBlink {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(128, 0, 0, 0.7);
+            }
+            50% {
+                transform: scale(1.15);
+                box-shadow: 0 0 0 6px rgba(128, 0, 0, 0);
+                background: #b30000;
+            }
+        }
+        .lang-toggle-btn.blink-attention {
+            animation: langBtnBlink 0.6s ease-in-out 3;
+        }
+
         .main-word-title {
             font-size: 20px;
             font-weight: 700;
@@ -2632,6 +2647,8 @@ function toggleLetterLanguage() {
             });
         }
         let activeLetter = null;
+               let hasLangBtnBlinked = false;
+
         function filterByLetter(letter) {
             const buttons = document.querySelectorAll(".letter-btn");
             buttons.forEach(btn => btn.classList.remove("active"));
@@ -2641,6 +2658,16 @@ function toggleLetterLanguage() {
             } else {
                 clickedButton.classList.add("active");
                 activeLetter = letter;
+
+                if (!hasLangBtnBlinked) {
+                    const langBtn = document.getElementById("letterLangToggleBtn");
+                    if (langBtn) {
+                        langBtn.classList.remove("blink-attention");
+                        void langBtn.offsetWidth;
+                        langBtn.classList.add("blink-attention");
+                        hasLangBtnBlinked = true;
+                    }
+                }
             }
             document.getElementById("wordInput").value = "";
             showSuggestions();
