@@ -1397,6 +1397,8 @@ body.dark-mode .couplet-item {
             align-items: stretch;
             scrollbar-width: thin;
             scrollbar-color: #bbb transparent;
+            scroll-snap-type: x mandatory;
+
         }
         .trending-card {
             background-color: #800000;
@@ -1409,6 +1411,8 @@ body.dark-mode .couplet-item {
             text-align: center;
             cursor: pointer;
             transition: transform 0.15s;
+            scroll-snap-align: center;
+
         }
         .trending-card:active {
             transform: scale(0.98);
@@ -1426,6 +1430,25 @@ body.dark-mode .couplet-item {
             font-size: 14px;
             color: #f3e5e5;
         }
+        body.dark-mode .trending-section h2 {
+            color: #e0e0e0;
+            background: #1a1a1a;
+            border-color: #555;
+        }
+        body.dark-mode .trending-card {
+            background-color: #333;
+            border-color: #555;
+        }
+        body.dark-mode .trending-word {
+            color: #66b0ff;
+        }
+        body.dark-mode .trending-divider {
+            border-top-color: #555;
+        }
+        body.dark-mode .trending-hindi {
+            color: #bbb;
+        }
+
 
         .logo-container {
             display: flex;
@@ -2895,9 +2918,20 @@ document.getElementById("trendingSection").style.display = "none";
                 const divLine = document.createElement("div");
                 divLine.className = "trending-divider";
 
+                                const hindiMeaningsSet = new Set();
+                dictionary.forEach(dictEntry => {
+                    const meanings = dictEntry.meaning ? dictEntry.meaning.split(/[,;]\s*/).map(m => m.trim()) : [];
+                    const synonyms = dictEntry.synonyms ? dictEntry.synonyms.split(/[,;]\s*/).map(s => s.trim()) : [];
+                    if (meanings.includes(mewatiWord) || synonyms.includes(mewatiWord)) {
+                        const hindiParts = dictEntry.hindiWord.split(/;\s*/).map(h => h.trim()).filter(h => h);
+                        hindiParts.forEach(h => hindiMeaningsSet.add(h));
+                    }
+                });
+                const allHindiText = Array.from(hindiMeaningsSet).join(", ") || entry.hindiWord;
+
                 const hindiDiv = document.createElement("div");
                 hindiDiv.className = "trending-hindi";
-                hindiDiv.textContent = entry.hindiWord;
+                hindiDiv.textContent = allHindiText;
 
                 card.appendChild(wordDiv);
                 card.appendChild(divLine);
