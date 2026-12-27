@@ -3487,7 +3487,9 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                 const baseType = entry.type ? entry.type.trim() : "";
 
                 meanings.forEach((m, idx) => {
-                    const mGender = genders[idx] || genders[0] || "";
+                                        let mGender = genders.length > 1 ? (genders[idx] || "") : (genders[0] || "");
+                    if (mGender === "-") mGender = "";
+
                     let label = "";
                     if (mGender === "मुहावरा") {
                         label = "मुहावरा";
@@ -3679,7 +3681,10 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                         pluralLine = `बहुवचन: <span style="color:black">${escapeHTML(pluralWord)}</span>`;
                     }
                 }
-                let mewatiType = d.mewatiGender ? d.mewatiGender.split(", ")[meaningIndex] || d.mewatiGender : "";
+                                const mGenders = d.mewatiGender ? d.mewatiGender.split(/\s*,\s*/).map(g => g.trim()) : [];
+                let mewatiType = mGenders.length > 1 ? (mGenders[meaningIndex] || "") : (mGenders[0] || "");
+                if (mewatiType === "-") mewatiType = "";
+
                 if (mewatiType === "मुहावरा") {
                     wordType = "मुहावरा";
                 } 
