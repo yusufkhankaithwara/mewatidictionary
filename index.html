@@ -3649,15 +3649,23 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                                         return `<div><span class="res-bullet">◦</span>${linksForThisEntry}</div>`;
                 }).join("");
                 result = `<div class="result-heading"><span class="highlight-word" id="mainMewatiWord">${escapeHTML(cleanInput)}</span> के हिंदी अर्थ:</div><div class="result-box">${hindiWordsList}</div>`;
-                const seenEnglishRows = new Set();
+                const seenEnglishWords = new Set();
                 const validEnglishBullets = [];
                 uniqueRelatedHindiWords.forEach(hindi => {
                     const entry = dictionary.find(e => e.hindiWord === hindi);
                     if (entry && entry.english) {
                         const rawEng = entry.english.trim();
-                        if (!rawEng || seenEnglishRows.has(rawEng)) return;
-                        seenEnglishRows.add(rawEng);
-                        const engParts = rawEng.split(/[;]\s*/).map(e => e.trim()).filter(e => e);
+                        if (!rawEng) return;
+                        const engParts = rawEng
+                            .split(/[;]\s*/)
+                            .map(e => e.trim())
+                            .filter(e => {
+                                if (!e) return false;
+                                const key = e.toLowerCase();
+                                if (seenEnglishWords.has(key)) return false;
+                                seenEnglishWords.add(key);
+                                return true;
+                            });
                         if (engParts.length === 0) return;
                         const engLinksInRow = engParts.map(eng => {
                             const wordCount = eng.split(/\s+/).length;
