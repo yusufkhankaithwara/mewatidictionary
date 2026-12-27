@@ -2457,41 +2457,80 @@ function toggleLetterLanguage() {
             return scoredMatches;
         }
  
+        // --- IndexedDB हेल्पर ---
+        const DICT_DB_NAME = "MewatiDictionaryDB";
+        const DICT_STORE_NAME = "sheetCache";
+
+        function openDictDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DICT_DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(DICT_STORE_NAME)) {
+                        db.createObjectStore(DICT_STORE_NAME);
+                    }
+                };
+                req.onsuccess = (e) => resolve(e.target.result);
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function saveRowsToDB(rows) {
+            try {
+                const db = await openDictDB();
+                const tx = db.transaction(DICT_STORE_NAME, "readwrite");
+                tx.objectStore(DICT_STORE_NAME).put({
+                    version: CURRENT_DATA_VERSION,
+                    rows: rows
+                }, "latest");
+            } catch (e) {
+                console.warn("IndexedDB Save Error:", e);
+            }
+        }
+
+        async function getRowsFromDB() {
+            try {
+                const db = await openDictDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(DICT_STORE_NAME, "readonly");
+                    const req = tx.objectStore(DICT_STORE_NAME).get("latest");
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) {
+                console.warn("IndexedDB Read Error:", e);
+                return null;
+            }
+        }
+
         async function fetchDictionaryFromGoogleSheets() {
             const loadingIndicator = document.getElementById("loadingIndicator");
             const errorMessage = document.getElementById("errorMessage");
             loadingIndicator.style.display = "block";
             loadingIndicator.style.opacity = "1";
             errorMessage.style.display = "none";
-            const savedVersion = localStorage.getItem("mewati_dict_version");
-            if (savedVersion !== CURRENT_DATA_VERSION) {
-                localStorage.removeItem("mewati_dictionary_cache");
-                localStorage.setItem("mewati_dict_version", CURRENT_DATA_VERSION);
+
+            localStorage.removeItem("mewati_dictionary_cache");
+
+            const cachedObj = await getRowsFromDB();
+            if (cachedObj && cachedObj.version === CURRENT_DATA_VERSION && Array.isArray(cachedObj.rows)) {
+                processRows(cachedObj.rows);
+                initializeLetterFilter();
+                initializeTrie();
+                initializeWordOfTheDay();
+                initializeDuplicateMewatiWords();
+                initializeTrendingWords();
+                loadingIndicator.style.opacity = "0";
+                setTimeout(() => { loadingIndicator.style.display = "none"; }, 300);
+
+                fetchFreshData(true);
+                return dictionary;
             }
-            const cachedData = localStorage.getItem("mewati_dictionary_cache");
-            if (cachedData) {
-                try {
-                    const rows = JSON.parse(cachedData);
-                                        if (Array.isArray(rows)) {
-                        processRows(rows);
-                        initializeLetterFilter();
-                        initializeTrie();
-                        initializeWordOfTheDay();
-                        initializeDuplicateMewatiWords();
-                        initializeTrendingWords();
-                        loadingIndicator.style.opacity = "0";
-                        setTimeout(() => { loadingIndicator.style.display = "none"; }, 300);
-                        fetchFreshData();
-                        return dictionary;
-                    }
-                   localStorage.removeItem("mewati_dictionary_cache");
-                } catch (e) {
-                    localStorage.removeItem("mewati_dictionary_cache");
-                }
-            }
-            return await fetchFreshData();
+
+            return await fetchFreshData(false);
         }
-        async function fetchFreshData() {
+
+        async function fetchFreshData(isBackground = false) {
             const loadingIndicator = document.getElementById("loadingIndicator");
             const errorMessage = document.getElementById("errorMessage");
             const url = "https://script.google.com/macros/s/AKfycbxCqyUdiGbBYFF7vj3YJ6gpe3mgdJK4ovyNl_nAhQrhex2T6wKUKUr9-yr9kpel7Lnlmg/exec";
@@ -2502,17 +2541,23 @@ function toggleLetterLanguage() {
                 if (!Array.isArray(rows)) {
                     throw new Error("Invalid array data format received from API");
                 }
-                localStorage.setItem("mewati_dictionary_cache", JSON.stringify(rows));
+
+                await saveRowsToDB(rows);
                 processRows(rows);
-                initializeLetterFilter();
                 initializeTrie();
-                initializeWordOfTheDay();
-                initializeDuplicateMewatiWords();
-                       initializeTrendingWords();
 
-                
+                if (!isBackground) {
+                    initializeLetterFilter();
+                    initializeWordOfTheDay();
+                    initializeDuplicateMewatiWords();
+                    initializeTrendingWords();
+                } else if (!currentSearchType && !activeLetter && !document.getElementById("wordInput").value.trim()) {
+                    initializeWordOfTheDay();
+                    initializeDuplicateMewatiWords();
+                    initializeTrendingWords();
+                }
+
                 if (errorMessage) errorMessage.style.display = "none";
-
                 if (loadingIndicator) {
                     loadingIndicator.style.opacity = "0";
                     setTimeout(() => { loadingIndicator.style.display = "none"; }, 300);
@@ -2526,10 +2571,11 @@ function toggleLetterLanguage() {
                     errorMessage.textContent = "डेटा लोड करने में असमर्थ।";
                     errorMessage.style.display = "block";
                 }
-                return [];
+                                return [];
             }
         }
         function processRows(rows) {
+
             if (!Array.isArray(rows)) return;
             dictionary = [];
             for (let i = 1; i < rows.length; i++) {
@@ -4541,15 +4587,7 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                 aboutSection.style.display = "none";
             }
         });
-        window.onload = async () => {
-            await fetchDictionaryFromGoogleSheets();
-            initializeLetterFilter();
-            initializeTrie();
-            initializeWordOfTheDay();
-            initializeDuplicateMewatiWords();
-                       initializeTrendingWords();
-
-            checkUrlAndOpenWord();
+              window.onload = async () => {
             if (localStorage.getItem("darkMode") === "true") {
                 document.body.classList.add("dark-mode");
                 document.getElementById("darkModeToggle").checked = true;
@@ -4558,8 +4596,10 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                 document.body.classList.add("large-text");
                 document.getElementById("textSizeToggle").checked = true;
             }
+            await fetchDictionaryFromGoogleSheets();
+            checkUrlAndOpenWord();
         };
-        window.isNavigatingBack = false;
+         window.isNavigatingBack = false;
 
         window.addEventListener('popstate', function(event) {
             window.isNavigatingBack = true;
