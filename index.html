@@ -438,6 +438,25 @@ body.dark-mode .result-box {
 body.dark-mode .res-bullet {
     color: #ffffff;
 }
+        .result-box > div.pos-group-label {
+            padding-left: 0;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        body.dark-mode .result-box > div.pos-group-label {
+            color: #aaa;
+        }
+        .pos-group-divider {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 12px 0;
+        }
+        body.dark-mode .pos-group-divider {
+            border-top-color: #555;
+        }
+
        #result .highlight-word,
         #englishMeaning .highlight-word {
             color: #000;
@@ -3459,6 +3478,44 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                 reader.readAsDataURL(bestBlob);
             }
         }
+        function buildGroupedMewatiHTML(entries) {
+            const groups = new Map();
+            entries.forEach(entry => {
+                if (!entry || !entry.meaning) return;
+                const meanings = entry.meaning.split(/\s*,\s*/).map(m => m.trim()).filter(Boolean);
+                const genders = entry.mewatiGender ? entry.mewatiGender.split(/\s*,\s*/).map(g => g.trim()) : [];
+                const baseType = entry.type ? entry.type.trim() : "";
+
+                meanings.forEach((m, idx) => {
+                    const mGender = genders[idx] || genders[0] || "";
+                    let label = "";
+                    if (mGender === "मुहावरा") {
+                        label = "मुहावरा";
+                    } else if (mGender === "कहावत") {
+                        label = "कहावत";
+                    } else {
+                        label = baseType ? (mGender ? `${baseType}, ${mGender}` : baseType) : mGender;
+                    }
+                    if (!groups.has(label)) {
+                        groups.set(label, new Set());
+                    }
+                    groups.get(label).add(m);
+                });
+            });
+
+            const groupBlocks = [];
+            groups.forEach((wordsSet, label) => {
+                const itemsHtml = Array.from(wordsSet).map(m => {
+                    const safeM = escapeString(m);
+                    return `<div><span class="res-bullet">◦</span><a href="#" class="meaning-link" onclick="showDuplicateSuggestions('${safeM}', 'mewati');return false">${escapeHTML(m)}</a></div>`;
+                }).join("");
+                const labelHtml = label ? `<div class="pos-group-label">${escapeHTML(label)}</div>` : "";
+                groupBlocks.push(labelHtml + itemsHtml);
+            });
+
+            return groupBlocks.join('<hr class="pos-group-divider">');
+        }
+
  
         function showResult(input) {
             clearResults();
@@ -3571,14 +3628,15 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                 ...secondaryHindiWords
             ];
           if (searchData.type === "hindi" && data) {
-                const d = data;
-                
-                const meanings = d.meaning.split(/\s*,\s*/);
-                               const mewatiItems = meanings.map(m => {
-                    const safeM = escapeString(m);
-                    return `<div><span class="res-bullet">◦</span><a href="#" class="meaning-link" onclick="showDuplicateSuggestions('${safeM}', 'mewati');return false">${escapeHTML(m)}</a></div>`;
-                }).join("");
-                result = `<div class="result-heading"><span class="highlight-word" id="mainMewatiWord">${escapeHTML(cleanInput)}</span> के मेवाती अर्थ:</div><div class="result-box">${mewatiItems}</div>`;
+                               const d = data;
+                const relatedHindiEntries = dictionary.filter(entry => {
+                    if (!entry.hindiWord) return false;
+                    const parts = entry.hindiWord.split(/;\s*/).map(h => h.trim());
+                    return parts.includes(cleanInput);
+                });
+                const entriesToUse = [d, ...relatedHindiEntries.filter(e => e !== d)];
+                const mewatiGroupedHtml = buildGroupedMewatiHTML(entriesToUse);
+                result = `<div class="result-heading"><span class="highlight-word" id="mainMewatiWord">${escapeHTML(cleanInput)}</span> के मेवाती अर्थ:</div><div class="result-box">${mewatiGroupedHtml}</div>`;
                 if (d.english) {
                     const engParts = d.english.split(/[;]\s*/).map(e => e.trim()).filter(e => e);
                     const engLinks = engParts.map(eng => {
@@ -3790,11 +3848,7 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                                          validHindiBullets.push(`<div><span class="res-bullet">◦</span>${linksInSameRow}</div>`);
                 });
                 const hindiBullets = validHindiBullets.join("");
-                const meanings = d.meaning ? d.meaning.split(/\s*,\s*/).map(m => m.trim()).filter(m => m.length > 0) : [];
-                const mewatiBullets = meanings.map(m => {
-                    const safeM = escapeString(m);
-                    return `<div><span class="res-bullet">◦</span><a href="#" class="meaning-link" onclick="showDuplicateSuggestions('${safeM}');return false">${escapeHTML(m)}</a></div>`;
-                }).join("");
+                               const mewatiBullets = buildGroupedMewatiHTML(entriesToUse);
                 
                 result = `
                     <div class="result-heading"><span class="highlight-word" id="mainMewatiWord">${escapeHTML(cleanInput)}</span> के हिंदी अर्थ:</div>
