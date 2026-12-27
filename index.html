@@ -3572,7 +3572,7 @@ document.getElementById("trendingSection").style.display = document.getElementBy
             ];
           if (searchData.type === "hindi" && data) {
                 const d = data;
-                wordType = d.type ? (d.gender ? `${d.type}, ${d.gender}` : d.type) : (d.gender || "");
+                
                 const meanings = d.meaning.split(/\s*,\s*/);
                                const mewatiItems = meanings.map(m => {
                     const safeM = escapeString(m);
@@ -3761,7 +3761,7 @@ document.getElementById("trendingSection").style.display = document.getElementBy
                 }
             } else if (searchData.type === "english" && data) {
                 const d = data;
-                wordType = d.type ? (d.gender ? `${d.type}, ${d.gender}` : d.type) : (d.gender || "");
+                
                 const searchLower = cleanInput.trim().toLowerCase();
                 const relatedEntries = dictionary.filter(entry => {
                     if (!entry.english) return false;
